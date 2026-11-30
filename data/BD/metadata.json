@@ -1,47 +1,47 @@
 {
   "country": "BD",
   "country_name": "Bangladesh",
-  "last_updated": "2026-11-29T23:09:27Z",
+  "last_updated": "2026-11-30T09:16:40Z",
   "schema_version": 3,
   "model": "license-aware",
   "raw_format": "jsonl",
   "json_engine": "stdlib json",
   "stats": {
     "total_outside": 257,
-    "total_iig": 34,
+    "total_iig": 33,
     "total_detected_iig": 3,
     "total_offshore_enterprise": 22,
     "total_offshore_gateway": 2,
-    "total_local_company": 1378,
-    "total_edges": 3243,
-    "total_intl_edges": 1243,
+    "total_local_company": 1374,
+    "total_edges": 3256,
+    "total_intl_edges": 1256,
     "total_domestic_edges": 2000,
-    "total_traffic": 3298778,
-    "valid_observations": 3320907
+    "total_traffic": 3281328,
+    "valid_observations": 3303476
   },
   "source": "RIPEstat BGP State API",
   "source_url": "https://stat.ripe.net/data/bgp-state/data.json",
   "completeness": {
-    "complete": true,
+    "complete": false,
     "routes": {
       "batches": 148,
-      "batches_failed_first_try": 1,
-      "retry_requests": 4,
+      "batches_failed_first_try": 0,
+      "retry_requests": 0,
       "retry_requests_failed": 0,
-      "prefixes": 15766,
+      "prefixes": 15764,
       "prefixes_missing": 0,
-      "seconds": 859.3
+      "seconds": 896.8
     },
     "announced_prefixes": {
       "asns": 2033,
-      "fetched": 2033,
-      "failed": 0,
-      "from_cache": 0,
+      "fetched": 2031,
+      "failed": 2,
+      "from_cache": 2,
       "missing": 0,
-      "used_cache": false,
+      "used_cache": true,
       "timed_out": false,
       "budget_seconds": 720,
-      "seconds": 246.0
+      "seconds": 362.8
     }
   }
 }
