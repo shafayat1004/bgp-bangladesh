@@ -34,6 +34,31 @@ test('every view renders without console errors (desktop and phone)', async () =
   }
 });
 
+test('Network Graph opens without a confirm prompt and says which networks it shows', async () => {
+  // The baked layout made the "needs a fast device" confirm() unnecessary (#63).
+  const site = await openSite(browser, server.url, { tab: 'hierarchical' });
+  const { page } = site;
+  await page.evaluate(() => { window.confirm = () => { window.__asked = true; return false; }; });
+  await switchTab(page, 'force-graph');
+  assert.equal(await page.evaluate(() => window.__asked ?? false), false, 'confirm() was called');
+  assert.ok(await page.locator('#force-svg circle').count() > 100, 'graph not drawn');
+  assert.match(await page.textContent('.graph-filter-note'), /100\+ routes seen/);
+  await site.close();
+});
+
+test('Route Flow draws its connections, none skipped', async () => {
+  // Positions were keyed by the visible column label, so renaming a label (#28)
+  // silently dropped every connection (#59).
+  const site = await openSite(browser, server.url, { viewport: 'desktop', tab: 'hierarchical' });
+  const skipped = [];
+  site.page.on('console', m => { if (m.text().includes('missing positions')) skipped.push(m.text()); });
+  await switchTab(site.page, 'sankey');
+  const links = await site.page.locator('#viz-panel .sankey-link').count();
+  assert.ok(links > 100, `only ${links} connections drawn`);
+  assert.deepEqual(skipped, []);
+  await site.close();
+});
+
 test('Network Graph draws baked positions without simulating', async () => {
   // A missing layout used to skip this test, which hid #32. CI bakes layouts
   // before running the tests, so this fails only when baking itself is broken.
@@ -118,9 +143,20 @@ test('history slider keeps the Layered View\'s size, scroll and open path', asyn
   await stepBack(page);
   const after = await layeredState(page);
   assert.equal(after.zoom, before.zoom);
-  assert.equal(after.first, before.first, 'the box at the top stays the same');
-  assert.ok(Math.abs(after.firstOffset - before.firstOffset) <= 2, `top box moved ${after.firstOffset - before.firstOffset}px`);
-  assert.ok(Math.abs(after.scrollTop - before.scrollTop) <= 2 || after.first === before.first);
+  // The box that was at the top keeps its height on screen. It may move along
+  // its row: a network that appears or leaves earlier in the list shifts the
+  // rest of the row by one slot, which doesn't move the row itself.
+  const anchorOffset = await page.evaluate(asn => {
+    const v = document.querySelector('.layered-view');
+    const box = v.querySelector(`.layered-box[data-asn="${asn}"]`);
+    return box ? Math.round(box.getBoundingClientRect().top - v.getBoundingClientRect().top) : null;
+  }, before.first);
+  if (anchorOffset === null) {
+    // Not in the earlier snapshot: the view keeps its scroll position instead.
+    assert.ok(Math.abs(after.scrollTop - before.scrollTop) <= 2, `scrolled ${after.scrollTop - before.scrollTop}px`);
+  } else {
+    assert.ok(Math.abs(anchorOffset - before.firstOffset) <= 2, `top box moved ${anchorOffset - before.firstOffset}px`);
+  }
 
   await page.click(`.layered-box[data-asn="${after.first}"]`);
   await page.waitForSelector('.layered-path-title');

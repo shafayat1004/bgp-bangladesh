@@ -78,10 +78,10 @@ export function setupFilters(getView) {
   };
   const readMin = () => (minSlider ? parseInt(minSlider.value) : 0);
 
-  const showMin = (v) => { if (minLabel) minLabel.textContent = v.toLocaleString(); };
+  const showMin = (v) => { if (minLabel) minLabel.textContent = v.toLocaleString('en-US'); };
   const showMax = (v) => {
-    if (maxLabel) maxLabel.textContent = Number.isFinite(v) ? v.toLocaleString() : '∞';
-    maxSlider?.setAttribute('aria-valuetext', Number.isFinite(v) ? v.toLocaleString() : 'No limit');
+    if (maxLabel) maxLabel.textContent = Number.isFinite(v) ? v.toLocaleString('en-US') : '∞';
+    maxSlider?.setAttribute('aria-valuetext', Number.isFinite(v) ? v.toLocaleString('en-US') : 'No limit');
   };
 
   // A Min/Max Routes change: save it, redraw the open view, keep the categories.
