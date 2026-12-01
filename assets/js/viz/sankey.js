@@ -130,13 +130,14 @@ function render() {
   const flowSpan = (isLandscape ? width : height) - margin * 2;
   const crossViewport = (isLandscape ? height : width) - margin * 2;
 
-  // Column flow positions (Outside -> Gateways -> Local Companies)
+  // Column flow positions (Outside -> Gateways -> Local Companies). `id` keys the
+  // positions; `label` is only shown, so renaming it can't disconnect the links.
   const columns = hasLocalISP && localISPASNs.length > 0
-    ? [{ asns: outsideSorted, flow: 0, color: TYPE_COLORS.outside, label: 'International networks' },
-       { asns: iigSorted, flow: flowSpan / 2 - thickness / 2, color: TYPE_COLORS.iig, label: 'Gateways' },
-       { asns: ispSorted, flow: flowSpan - thickness, color: TYPE_COLORS['local-company'], label: 'Local companies' }]
-    : [{ asns: outsideSorted, flow: 0, color: TYPE_COLORS.outside, label: 'International networks' },
-       { asns: iigSorted, flow: flowSpan - thickness, color: TYPE_COLORS.iig, label: 'Inside BD' }];
+    ? [{ id: 'outside', asns: outsideSorted, flow: 0, color: TYPE_COLORS.outside, label: 'International networks' },
+       { id: 'gateways', asns: iigSorted, flow: flowSpan / 2 - thickness / 2, color: TYPE_COLORS.iig, label: 'Gateways' },
+       { id: 'local', asns: ispSorted, flow: flowSpan - thickness, color: TYPE_COLORS['local-company'], label: 'Local companies' }]
+    : [{ id: 'outside', asns: outsideSorted, flow: 0, color: TYPE_COLORS.outside, label: 'International networks' },
+       { id: 'gateways', asns: iigSorted, flow: flowSpan - thickness, color: TYPE_COLORS.iig, label: 'Inside BD' }];
 
   // Layout nodes in each column along the cross axis
   const positions = {};
@@ -159,7 +160,7 @@ function render() {
       const fraction = total / colTotal;
       const nodeLen = Math.max(minNodeLen, fraction * available);
       const nodeColor = (nodeMap[asn] && TYPE_COLORS[nodeMap[asn].type]) || col.color;
-      positions[`${asn}_${col.label}`] = { flow: col.flow, cross, len: nodeLen, asn, color: nodeColor };
+      positions[`${asn}_${col.id}`] = { flow: col.flow, cross, len: nodeLen, asn, color: nodeColor };
       cross += nodeLen + padding;
     });
   });
@@ -214,8 +215,8 @@ function render() {
     if (skipped > 0) console.warn(`Sankey: Drew ${drawn} ${srcCol}→${tgtCol} edges, skipped ${skipped} (missing positions)`);
   }
 
-  drawEdges(intlEdges, 'Outside', columns.length > 2 ? 'Gateways' : 'Inside BD', LINK_COLORS.international);
-  if (domEdges.length > 0) drawEdges(domEdges, 'Local Companies', 'Gateways', LINK_COLORS.domestic);
+  drawEdges(intlEdges, 'outside', 'gateways', LINK_COLORS.international);
+  if (domEdges.length > 0) drawEdges(domEdges, 'local', 'gateways', LINK_COLORS.domestic);
 
   // Draw nodes and labels
   columns.forEach(col => {
@@ -229,7 +230,7 @@ function render() {
       .attr('fill', INK.text).attr('font-size', '12px').attr('font-weight', 'bold').text(col.label);
 
     col.asns.forEach(({ asn }) => {
-      const key = `${asn}_${col.label}`;
+      const key = `${asn}_${col.id}`;
       const pos = positions[key];
       if (!pos) return;
       const node = nodeMap[asn];

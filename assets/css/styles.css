@@ -160,6 +160,8 @@ input[type="range"]:focus-visible,
   border-bottom: 1px solid var(--border);
 }
 
+.sidebar-footer-copy { display: none; }
+
 #sidebar-header .site-name {
   font-size: 18px;
   font-weight: bold;
@@ -250,7 +252,8 @@ input[type="range"]:focus-visible,
 .site-search-list [role="option"][aria-selected="true"] { background: var(--bg-raised); }
 @media (hover: hover) and (pointer: fine) { .site-search-list [role="option"]:hover { background: var(--bg-raised); } }
 .site-search-list [role="option"][aria-selected="true"] { box-shadow: inset 3px 0 0 var(--accent); }
-.search-opt-name { overflow: hidden; color: var(--text); font-size: 13px; white-space: nowrap; text-overflow: ellipsis; }
+/* Whole names: two networks often share the start ("Summit Communications ..."). */
+.search-opt-name { color: var(--text); font-size: 13px; line-height: 1.25; overflow-wrap: anywhere; }
 .search-opt-meta { color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .search-empty { padding: 8px; color: var(--text-muted); font-size: 13px; }
 /* Phone-only controls (see the compact breakpoint) */
@@ -277,9 +280,22 @@ input[type="range"]:focus-visible,
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
-  mask-image: linear-gradient(to right, transparent 0, black 8px, black calc(100% - 24px), transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0, black 8px, black calc(100% - 24px), transparent 100%);
+  /* A side fades only while it hides more tabs (classes from ui/tab-strip.js),
+     so a reader can tell more views exist. --strip-edge: the part of each end
+     covered by the menu and search buttons on phones, hidden outright. */
+  --strip-edge: 0px;
+  --fade-l: 0px;
+  --fade-r: 0px;
+  --strip-mask: linear-gradient(to right,
+    transparent var(--strip-edge),
+    black calc(var(--strip-edge) + var(--fade-l)),
+    black calc(100% - var(--strip-edge) - var(--fade-r)),
+    transparent calc(100% - var(--strip-edge)));
+  mask-image: var(--strip-mask);
+  -webkit-mask-image: var(--strip-mask);
 }
+#tab-nav.more-left { --fade-l: 40px; }
+#tab-nav.more-right { --fade-r: 40px; }
 
 #tab-nav::-webkit-scrollbar { display: none; }
 
@@ -388,7 +404,7 @@ button, a, [role="button"], label, input[type="range"] { touch-action: manipulat
   border-left: 3px solid var(--accent);
 }
 
-.stat-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
 /* Keep the "?" beside the label when a narrow tile wraps it onto two lines. */
 .stat-label:has(.term-help) { display: flex; align-items: flex-start; }
 .stat-label .term-help { margin: -1px 0 0 3px; }
@@ -640,10 +656,15 @@ input[type="range"]::-webkit-slider-thumb {
   position: relative;
 }
 
+/* A 44px square in the corner; the disclaimer starts below it. */
 .modal-close {
   position: absolute;
-  top: 12px;
-  right: 16px;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
   background: none;
   border: none;
   color: var(--text-muted);
@@ -672,6 +693,7 @@ input[type="range"]::-webkit-slider-thumb {
 .modal-section-why p { color: var(--text); }
 
 .modal-disclaimer {
+  margin-top: 24px;
   background: var(--warn-soft);
   border: 1px solid var(--warn);
   border-radius: var(--radius);
@@ -1072,11 +1094,17 @@ input[type="range"]::-webkit-slider-thumb {
 
 .bar-label { display: flex; align-items: center; gap: 6px; min-width: 0; }
 
+/* Up to two lines inside the fixed row height, so names that share a start
+   ("Summit Communications Ltd" / "... Limited") can be told apart. */
 .bar-name {
   min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
   color: var(--text);
 }
 
@@ -1106,9 +1134,9 @@ input[type="range"]::-webkit-slider-thumb {
   .bar-row {
     grid-template-columns: 2.5ch minmax(0, 42%) minmax(0, 1fr) 8ch;
     gap: 6px;
-    height: 40px;
+    height: 48px;
     padding: 0 2px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .bar-label { flex-direction: column; align-items: flex-start; gap: 2px; }
   .bar-name { max-width: 100%; }
@@ -1250,11 +1278,16 @@ input[type="range"]::-webkit-slider-thumb {
   border-radius: 4px;
   cursor: pointer;
 }
+/* Up to two lines: every zoom level's box height has room for them. */
 .layered-box-name {
   max-width: 100%;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
   font-size: 12px;
   font-weight: 600;
 }
@@ -1556,10 +1589,10 @@ input[type="range"]::-webkit-slider-thumb {
 .timeline-mark {
   position: absolute;
   left: calc(var(--at) * 100%);
-  bottom: 0;
+  top: 50%;
   width: 3px;
   height: 7px;
-  margin-left: -1.5px;
+  margin: -3.5px 0 0 -1.5px;   /* centred on the track, whatever the slider's height */
   background: var(--red);
   border-radius: 1px;
 }
@@ -1607,7 +1640,7 @@ input[type="range"]::-webkit-slider-thumb {
    stepping through dates never resizes the slider. */
 #timeline-label {
   display: inline-block;
-  width: 7.5rem;
+  width: 11.5rem;   /* fits "30 Dec, 23:59 Dhaka time" so a date step doesn't move the badge */
   text-align: right;
   color: var(--text);
   white-space: nowrap;
@@ -2173,8 +2206,8 @@ input[type="range"]::-webkit-slider-thumb {
   .mobile-menu-btn {
     top: 8px;
     left: 8px;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
   
   #sidebar {
@@ -2189,6 +2222,10 @@ input[type="range"]::-webkit-slider-thumb {
   #sidebar-header {
     padding-left: 56px;
   }
+
+  /* "Static data from: 1 Dec 2026, 09:20 Dhaka time" takes two lines here and
+     "Snapshot: ..." one: keep room for two so a date step moves nothing. */
+  #data-source-label { min-height: 2.6em; line-height: 1.3; }
   
   /* Phones: hide the title bar visually (it holds the page's h1, so it stays
      for screen readers) and put the tabs between the menu and search buttons
@@ -2230,8 +2267,8 @@ input[type="range"]::-webkit-slider-thumb {
     display: grid;
     place-items: center;
     flex: none;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     background: var(--bg-secondary);
     border: 1px solid var(--border);
@@ -2247,20 +2284,23 @@ input[type="range"]::-webkit-slider-thumb {
     z-index: 1001;
   }
   .site-search-open svg { width: 18px; height: 18px; }
-  #tab-nav { padding-right: 52px; }
-
   .mobile-menu-btn {
     top: 2px;
   }
 
+  /* The menu and search buttons cover each end of the strip; the mask hides
+     tabs scrolled under them (they used to show through at the edges). */
   #tab-nav {
     padding-left: 52px;
-    min-height: 44px;
+    padding-right: 52px;
+    min-height: 48px;
+    --strip-edge: 52px;
   }
 
   .tab-btn {
-    font-size: 11px;
+    font-size: 13px;
     padding: 13px 12px;
+    min-height: 48px;
   }
 
   #timeline-bar {
@@ -2269,19 +2309,22 @@ input[type="range"]::-webkit-slider-thumb {
   }
 
   #timeline-readout {
-    font-size: 11px;
+    font-size: 13px;
   }
+
+  /* The close square replaces the input's own clear cross (two × side by side). */
+  .site-search-input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
   
   .btn {
-    font-size: 11px;
+    font-size: 13px;
     padding: 6px 12px;
-    min-height: 36px; /* Better touch target */
+    min-height: 44px; /* touch target */
   }
   
   .btn-small {
-    font-size: 10px;
-    padding: 4px 8px;
-    min-height: 32px;
+    font-size: 12px;
+    padding: 4px 10px;
+    min-height: 44px;
   }
 
   /* Bigger touch targets for the timeline slider/buttons */
@@ -2298,28 +2341,29 @@ input[type="range"]::-webkit-slider-thumb {
   }
 
   .timeline-btn {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     font-size: 20px;
   }
 
   #timeline-marks { --thumb: 22px; }
 
   /* Icon only on phones; the name stays for screen readers. */
-  .timeline-play { width: 38px; }
+  .timeline-play { width: 44px; }
   .timeline-play .timeline-play-text {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
   }
 
   /* Bigger touch targets for in-viz controls */
   .viz-ctrl-btn {
-    font-size: 12px;
+    font-size: 13px;
     padding: 7px 10px;
-    min-height: 34px;
+    min-height: 44px;
+    min-width: 44px;
   }
   
   .control-group label {
-    font-size: 10px;
+    font-size: 12px;
   }
   
   .stat-value {
@@ -2328,7 +2372,7 @@ input[type="range"]::-webkit-slider-thumb {
   
   /* One line: the long source note truncates instead of wrapping. */
   #app-footer {
-    font-size: 9px;
+    font-size: 12px;
     padding: 4px 8px;
     flex-direction: row;
     gap: 8px;
@@ -2564,4 +2608,33 @@ input[type="range"]::-webkit-slider-thumb {
   .site-search-input,
   .table-search,
   .table-select { font-size: 16px; }
+}
+
+/* ── Touch targets (#64) ── */
+@media (pointer: coarse) {
+  /* Glossary "?": a 44px hit area around the same small circle. */
+  .term-help::after { inset: -14px; }
+  /* Range inputs: 44px tall to tap and drag, the same thin track drawn centred. */
+  input[type="range"] {
+    height: 44px;
+    background: linear-gradient(var(--border), var(--border)) center / 100% 4px no-repeat;
+  }
+  #timeline-bar #timeline-slider { height: 44px; background-size: 100% 6px; }
+}
+
+/* ── Forced colours (Windows high contrast) ── */
+@media (forced-colors: active) {
+  /* The menu icon's bars are backgrounds, which forced colours remove. */
+  .mobile-menu-btn span { background: ButtonText; forced-color-adjust: none; }
+}
+
+/* ── Phones on their side: the footer moves into the menu (#68) ── */
+@media (max-height: 500px) and (orientation: landscape) {
+  #app-footer { display: none; }
+  /* Both pinned bars at the 44px of their buttons, no padding. */
+  #tab-nav, .tab-btn { min-height: 44px; }
+  .tab-btn { padding-top: 11px; padding-bottom: 11px; }
+  #timeline-bar { padding-top: 0; padding-bottom: 0; }
+  .sidebar-footer-copy { display: block; margin-top: 6px; font-size: 13px; color: var(--text-muted); }
+  .sidebar-footer-copy a { color: var(--accent); }
 }

@@ -29,23 +29,56 @@ let zoom = null;
 let initialTransform = null;
 let portrait = false;
 let dragLinks = null;
-let dashScale = null;
+let dashScale = null;           // zoom the dashes are sized for; null while hidden
+let fitScale = null;            // zoom of the fitted view, where dashes stop shrinking
 
-// Local links are dashed, with the dash kept the same length on screen as in
-// the legend. Dashes in layout units would split each line into hundreds of
-// sub-pixel dashes at the zoomed-out default view, which Chrome redraws on
-// every pan, zoom and hover. The dash is set once on the links' group (local
-// links inherit it) and only when a zoom ends, so a gesture never restyles links.
+// Local links are dashed, and Chrome redraws every dash of every line (off
+// screen too) on each frame, so the number of dashes sets the cost:
+// - Dashes in layout units split each line into hundreds of sub-pixel dashes
+//   at the zoomed-out default view, so the dash is sized for the screen, as
+//   long as in the legend.
+// - Zoomed in past the fitted view, a fixed screen size would multiply the
+//   dashes (2.7x zoom: pan frames 270 ms on a 4x slowed CPU), so from there
+//   on the dashes grow with the zoom instead: never more than the fitted view
+//   draws.
+// - During a gesture (wheel, drag, pinch, buttons) the links are drawn solid,
+//   which keeps zoom and pan as smooth as without dashes, and the dashes come
+//   back when it ends.
+// The dash is set on the links' group (local links inherit it), so this
+// restyles one element, not thousands.
 const DOMESTIC_DASH = [4, 2];
 function scaleDashes(k) {
   if (!linkGroup || k === dashScale) return;
   dashScale = k;
-  linkGroup.attr('stroke-dasharray', DOMESTIC_DASH.map(v => +(v / k).toFixed(2)).join(','));
+  const kd = fitScale ? Math.min(k, fitScale) : k;
+  linkGroup.attr('stroke-dasharray', DOMESTIC_DASH.map(v => +(v / kd).toFixed(2)).join(','));
+}
+function hideDashes() {
+  if (!linkGroup || dashScale === null) return;
+  dashScale = null;
+  linkGroup.attr('stroke-dasharray', 'none');
 }
 
 // Space the edge legend takes at the bottom of the panel, kept clear when fitting.
-const LEGEND_HEIGHT = 90;
-const COMPACT_LEGEND_HEIGHT = 44;
+const LEGEND_HEIGHT = 106;
+const COMPACT_LEGEND_HEIGHT = 58;
+
+/** Which networks the Min/Max Routes filter leaves on the graph, in words. */
+export function filterNote(min, max, compact = false) {
+  const fmt = (v) => v.toLocaleString('en-US');
+  const range = Number.isFinite(max)
+    ? `${fmt(min)} to ${fmt(max)} routes seen`
+    : `${fmt(min)}+ routes seen`;
+  if (min <= 0 && !Number.isFinite(max)) return 'Showing every network.';
+  return compact
+    ? `Networks with ${range}. Min Routes is in the menu.`
+    : `Showing networks with ${range}. Change it with Min Routes in the menu.`;
+}
+
+function setFilterNote() {
+  svg?.select('.graph-filter-note')
+    .text(d => filterNote(minTraffic, maxTraffic, d.compact));
+}
 
 const TYPE_LEGEND = [
   { color: CATEGORY_COLORS['local-company'], label: 'Local' },
@@ -96,6 +129,7 @@ export function loadData(data, options = {}) {
   g = svg.append('g');
 
   zoom = d3.zoom().scaleExtent([0.1, 5])
+    .on('start', hideDashes)
     .on('zoom', (event) => g.attr('transform', event.transform))
     .on('end', (event) => scaleDashes(event.transform.k));
   svg.call(zoom);
@@ -115,6 +149,7 @@ export function loadData(data, options = {}) {
   initialTransform = baked
     ? fitTransform(simulation.nodes(), width, height - legendHeight)
     : d3.zoomIdentity.scale(0.6).translate(width * 0.33, height * 0.33);
+  fitScale = initialTransform.k;
   svg.call(zoom.transform, initialTransform);
 }
 
@@ -162,6 +197,9 @@ function createCompactLegend(width, height) {
     legend.append('text').attr('x', x + 10).attr('y', 30).attr('fill', INK.text).attr('font-size', '8px').text(label);
     x += label.length * 4.4 + 16;
   });
+  legend.append('text').datum({ compact: true }).attr('class', 'graph-filter-note')
+    .attr('x', 8).attr('y', 45).attr('fill', INK.text).attr('font-size', '9px');
+  setFilterNote();
   return COMPACT_LEGEND_HEIGHT;
 }
 
@@ -169,11 +207,11 @@ function createLegend(width, height) {
   if (width < 600) return createCompactLegend(width, height);
   const legend = svg.append('g')
     .attr('class', 'edge-legend')
-    .attr('transform', `translate(20, ${height - 80})`);
+    .attr('transform', `translate(20, ${height - 96})`);
 
   legend.append('rect')
     .attr('x', -10).attr('y', -10)
-    .attr('width', 400).attr('height', 70)
+    .attr('width', 400).attr('height', 86)
     .attr('fill', INK.panel).attr('fill-opacity', 0.94)
     .attr('stroke', INK.line)
     .attr('rx', 4);
@@ -214,6 +252,9 @@ function createLegend(width, height) {
     legend.append('text').attr('x', legendX + 12).attr('y', 56).attr('fill', INK.text).attr('font-size', '8px').text(label);
     legendX += label.length * 5 + 20;
   });
+  legend.append('text').datum({ compact: false }).attr('class', 'graph-filter-note')
+    .attr('x', 0).attr('y', 72).attr('fill', INK.text).attr('font-size', '10px');
+  setFilterNote();
   return LEGEND_HEIGHT;
 }
 
@@ -253,6 +294,7 @@ export function updateData(data, options = {}) {
   if (!simulation || !g) { loadData(data, options); return; }
   if (options.minTraffic !== undefined) minTraffic = options.minTraffic;
   if (options.maxTraffic !== undefined) maxTraffic = options.maxTraffic;
+  setFilterNote();
   // Snapshots with baked positions were laid out from each other, so they line
   // up without simulating; otherwise keep the current layout and relax gently.
   const baked = hasBakedLayout(data, minTraffic, maxTraffic);
@@ -430,6 +472,7 @@ export function highlightASN(asn) {
 export function updateFilter(minVal, maxVal) {
   minTraffic = minVal !== undefined ? minVal : minTraffic;
   maxTraffic = maxVal !== undefined ? maxVal : maxTraffic;
+  setFilterNote();
   // Back on the baked filter: restore the baked layout; otherwise relax from the current one.
   if (hasBakedLayout(currentData, minTraffic, maxTraffic)) {
     applyBakedPositions(currentData.layout, currentData.nodes);

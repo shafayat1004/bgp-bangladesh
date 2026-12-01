@@ -253,6 +253,16 @@ export const GLOSSARY = {
       return p && `${name(p)} connects to other networks at ${p.peering_details[0]}.`;
     },
   },
+  'rank': {
+    title: 'Category rank',
+    ask: 'What does "Category rank" mean?',
+    short: 'A network\'s place within its own category, by routes seen: the busiest gateway is #1 among gateways and the busiest local company is #1 among local companies, so the table has several #1s.',
+    example(data) {
+      const g = biggest(data, 'iig');
+      const l = biggest(data, 'local-company');
+      return g && l ? `${name(g)} is #1 among gateways and ${name(l)} is #1 among local companies.` : null;
+    },
+  },
   'share': {
     title: 'Share',
     ask: 'What does "Share" mean?',
