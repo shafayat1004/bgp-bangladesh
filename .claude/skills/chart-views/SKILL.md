@@ -82,8 +82,10 @@ details text. The rules below are about vocabulary and the code that shows it.
 
 A history slider step or a filter change must not make the view jump (issue #5):
 
-- Fixed sizes for rows, columns, labels and readouts; ellipsis for long text,
-  full text on hover/focus.
+- Fixed sizes for rows, columns, labels and readouts. Names get two lines
+  inside that fixed height (`-webkit-line-clamp: 2`) and an ellipsis only past
+  two, full text on hover/focus: on one line, names that share a start
+  ("Summit Communications Ltd" / "... Limited") looked identical (#65).
 - `font-variant-numeric: tabular-nums` for numbers that change.
 - Stable ordering between snapshots where position carries no meaning.
 - Keep what the user set: zoom/pan, scroll position, sort, page, selection,
@@ -199,8 +201,8 @@ box; if the new view
   chart.
 - **Static rankings: use `bar-list.js`.** `renderBarList(container, view)`
   draws an HTML `<ol>` with CSS bars: a question as the heading, a takeaway
-  sentence, optional segment legend, fixed-height rows (rank, name with an
-  ellipsis and a text tag, bar, tabular number, extra screen-reader text),
+  sentence, optional segment legend, fixed-height rows (rank, name on up to
+  two lines and a text tag, bar, tabular number, extra screen-reader text),
   hover tooltips, and it keeps the scroll position when called again.
   `highlightBarRow` marks and scrolls to a row. Gateway Ranking and Country
   Origins use it; their totals functions (`gatewayTotals`, `countryTotals`)
