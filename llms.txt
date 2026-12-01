@@ -1,0 +1,36 @@
+# BGP Bangladesh
+
+> An interactive map of how Bangladesh's local networks (internet providers, mobile operators, universities, banks) reach the rest of the internet: through which international gateways and which networks abroad, from public BGP routing data (RIPEstat), refreshed every few hours with seven days of history. Educational hobby project; not an official or authoritative assessment.
+
+The site is one page with six views of the same data: Network Graph, Route Flow, Layered View (a network's path to the world), Gateway Ranking, Country Origins and a Data Table, plus a history slider over the last seven days. All numbers count route observations (one RIPE monitoring point seeing one route), not traffic: they show how many paths use a network, not how much data flows through it. Visible routes don't prove a service worked or who could use it, and missing routes don't prove a network was offline inside Bangladesh.
+
+Every network (ASN) is put in one of six categories:
+
+- Local company: a network in Bangladesh that reaches the internet through a gateway.
+- IIG: an International Internet Gateway licensed by BTRC, Bangladesh's telecom regulator (licence list with dates in the data).
+- Detected gateway: a Bangladeshi network others reach the internet through that isn't on BTRC's IIG list.
+- Offshore enterprise: registered in Bangladesh, more than a fifth of its IP addresses located abroad, no Bangladeshi networks connect through it.
+- Offshore gateway: the same, but other Bangladeshi networks connect through it.
+- International network: registered outside Bangladesh and carrying routes into the country.
+
+Registered country (from the internet registry) is not location; IP location comes from MaxMind GeoLite via RIPEstat, peering location from PeeringDB.
+
+## Site
+
+- [BGP Bangladesh](https://www.shafayat.bd/bgp-bangladesh/): the interactive site (needs JavaScript)
+- [Source code and issues](https://github.com/shafayat1004/bgp-bangladesh): static site, data pipeline, methodology
+- [Data directory guide](https://github.com/shafayat1004/bgp-bangladesh/blob/main/data/README.md): file formats, sources and how networks are classified
+
+## Data (JSON, public)
+
+- [Latest snapshot](https://www.shafayat.bd/bgp-bangladesh/data/BD/viz_data.json): `nodes` (asn, name, type = category, registered country, IP location, licence flags), `edges` (source and target ASN, `count` = route observations, `type` international or domestic), `stats` (totals per category)
+- [Snapshot metadata](https://www.shafayat.bd/bgp-bangladesh/data/BD/metadata.json): `last_updated` (UTC), totals, source and run details
+- [History index](https://www.shafayat.bd/bgp-bangladesh/data/BD/history/index.json): snapshots of the last seven days, each `ts` (UTC) and `file` under `data/BD/history/`
+- [Changes over the week](https://www.shafayat.bd/bgp-bangladesh/data/BD/history/changes.json): per connection, its share in each retained snapshot
+- [BTRC IIG licences](https://www.shafayat.bd/bgp-bangladesh/data/btrc_iig_licenses.json): licensed internet gateway ASNs with names, issue dates, status and when they were verified
+- [BTRC IGW licences](https://www.shafayat.bd/bgp-bangladesh/data/btrc_igw_licenses.json): licensed international voice gateway ASNs, same format
+
+## Optional
+
+- [RIPEstat](https://stat.ripe.net/): the source of the routing data (BGP state, country resources, AS overview, geolocation)
+- [BTRC licence lists](https://btrc.gov.bd/pages/static-pages/6922ddd6933eb65569e1691d): the regulator's IIG and IGW lists the licence files come from
