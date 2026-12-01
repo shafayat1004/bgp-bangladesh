@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { searchNetworks } from '../assets/js/ui/search.js';
+import { searchNetworks, closeSpellings } from '../assets/js/ui/search.js';
 
 const nodes = [
   { asn: '58717', name: 'SUMMITCOMMUNICATIONS-BD Summit Communications Ltd', type: 'iig', traffic: 2558087 },
@@ -43,4 +43,30 @@ test('search: at most 8 results by default', () => {
   const many = Array.from({ length: 20 }, (_, i) => ({ asn: String(1000 + i), name: `Net ${i}`, traffic: i }));
   assert.equal(searchNetworks(many, 'net').length, 8);
   assert.equal(searchNetworks(many, 'net')[0].asn, '1019');   // most routes first
+});
+
+test('search: spaces and punctuation ignored ("link 3" finds Link3)', () => {
+  const more = [...nodes, { asn: '23688', name: 'LINK3-TECH-AS-BD-AP Link3 Technologies Ltd.', type: 'local-company', traffic: 74924 }];
+  assert.deepEqual(searchNetworks(more, 'link 3').map(n => n.asn), ['23688']);
+  assert.deepEqual(searchNetworks(more, 'ks-network').map(n => n.asn), ['24432']);
+});
+
+test('search: names people use ("GP", "Robi") rank first', () => {
+  const brands = [
+    { asn: '24389', name: 'GRAMEENPHONE-AS-AP GrameenPhone Ltd.', type: 'local-company', traffic: 49027 },
+    { asn: '135032', name: 'PRANRFL-AS-AP PRAN-RFL Group', type: 'local-company', traffic: 622 },
+    { asn: '24432', name: 'AXIATA-ROBI-AS-AP TM International Bangladesh Ltd.', type: 'local-company', traffic: 40045 },
+    { asn: '132359', name: 'MSROBITRADERS-AS-AP - M/S ROBI TRADERS', type: 'offshore-enterprise', traffic: 278 },
+  ];
+  assert.equal(searchNetworks(brands, 'gp')[0].asn, '24389');
+  assert.equal(searchNetworks(brands, 'robi')[0].asn, '24432');
+});
+
+test('closeSpellings: one or two letters off, only when asked', () => {
+  const gp = [{ asn: '24389', name: 'GRAMEENPHONE-AS-AP GrameenPhone Ltd.', type: 'local-company', traffic: 49027 }, ...nodes];
+  assert.deepEqual(searchNetworks(gp, 'grameenfone'), []);
+  assert.deepEqual(closeSpellings(gp, 'grameenfone').map(n => n.asn), ['24389']);
+  assert.deepEqual(closeSpellings(gp, 'sumit').map(n => n.asn), ['58717', '132884']);
+  assert.deepEqual(closeSpellings(gp, 'xyzzy'), []);
+  assert.deepEqual(closeSpellings(gp, 'abc'), []);   // too short to guess
 });
