@@ -113,8 +113,8 @@ Run what matches the change; when unsure, run all of it.
 - **Need more detail** than the scripts give? Import the helpers from
   `scripts/dev/lib/site.mjs` (`startServer`, `launchBrowser`, `openSite`,
   `switchTab`, `nodePositions`, `movement`) in a scratch script rather than
-  rebuilding the setup: `openSite` already dismisses the intro, accepts the
-  Network Graph CPU warning, resets saved filters and collects console errors.
+  rebuilding the setup: `openSite` already dismisses the intro, accepts
+  confirm prompts, resets saved filters and collects console errors.
 - **Stale code in a browser you drive yourself**: `npm run serve` sends
   `Cache-Control: no-store`; `python -m http.server` doesn't, and Chrome then
   keeps running old ES modules after an edit.

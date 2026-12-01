@@ -8,6 +8,8 @@
  * through the snapshots on every tab.
  */
 
+import { formatDate } from './format.js';
+
 const CACHE_MAX = 10;          // max snapshots kept in memory
 const DEBOUNCE_MS = 140;       // wait for the slider to settle before fetching
 /** Time each snapshot stays on screen while playing, after it is drawn. */
@@ -83,15 +85,11 @@ export function createPlayer({ current, latest, step, prefetch = () => {}, onCha
 }
 
 /**
- * Format an ISO timestamp into a compact, human-friendly label.
+ * Format an ISO timestamp into a compact label in Dhaka time ("1 Dec, 09:20").
  * Exported for unit testing.
  */
 export function formatTimestamp(ts) {
-  const d = new Date(ts);
-  if (Number.isNaN(d.getTime())) return String(ts);
-  return d.toLocaleString('en-US', {
-    month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
-  });
+  return formatDate(ts, { year: false });
 }
 
 /**
@@ -217,10 +215,10 @@ export function initTimeline({ country = 'BD', onSelectSnapshot, onSelectLatest,
 
     function updateLabel(index) {
       const { isLatest, snapshot } = resolveSelection(snapshots, index);
-      if (label) label.textContent = formatTimestamp(snapshot.ts);
+      if (label) label.textContent = formatDate(snapshot.ts, { year: false, zone: true });
       if (badge) badge.classList.toggle('hidden', !isLatest);
       slider.setAttribute('aria-valuenow', String(index));
-      slider.setAttribute('aria-valuetext', formatTimestamp(snapshot.ts));
+      slider.setAttribute('aria-valuetext', formatDate(snapshot.ts, { zone: true, long: true }));
     }
 
     // Resolves true once the callback ran and the result had two frames to

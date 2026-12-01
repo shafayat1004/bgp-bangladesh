@@ -60,8 +60,25 @@ function hideDashes() {
 }
 
 // Space the edge legend takes at the bottom of the panel, kept clear when fitting.
-const LEGEND_HEIGHT = 90;
-const COMPACT_LEGEND_HEIGHT = 44;
+const LEGEND_HEIGHT = 106;
+const COMPACT_LEGEND_HEIGHT = 58;
+
+/** Which networks the Min/Max Routes filter leaves on the graph, in words. */
+export function filterNote(min, max, compact = false) {
+  const fmt = (v) => v.toLocaleString('en-US');
+  const range = Number.isFinite(max)
+    ? `${fmt(min)} to ${fmt(max)} routes seen`
+    : `${fmt(min)}+ routes seen`;
+  if (min <= 0 && !Number.isFinite(max)) return 'Showing every network.';
+  return compact
+    ? `Networks with ${range}. Min Routes is in the menu.`
+    : `Showing networks with ${range}. Change it with Min Routes in the menu.`;
+}
+
+function setFilterNote() {
+  svg?.select('.graph-filter-note')
+    .text(d => filterNote(minTraffic, maxTraffic, d.compact));
+}
 
 const TYPE_LEGEND = [
   { color: CATEGORY_COLORS['local-company'], label: 'Local' },
@@ -180,6 +197,9 @@ function createCompactLegend(width, height) {
     legend.append('text').attr('x', x + 10).attr('y', 30).attr('fill', INK.text).attr('font-size', '8px').text(label);
     x += label.length * 4.4 + 16;
   });
+  legend.append('text').datum({ compact: true }).attr('class', 'graph-filter-note')
+    .attr('x', 8).attr('y', 45).attr('fill', INK.text).attr('font-size', '9px');
+  setFilterNote();
   return COMPACT_LEGEND_HEIGHT;
 }
 
@@ -187,11 +207,11 @@ function createLegend(width, height) {
   if (width < 600) return createCompactLegend(width, height);
   const legend = svg.append('g')
     .attr('class', 'edge-legend')
-    .attr('transform', `translate(20, ${height - 80})`);
+    .attr('transform', `translate(20, ${height - 96})`);
 
   legend.append('rect')
     .attr('x', -10).attr('y', -10)
-    .attr('width', 400).attr('height', 70)
+    .attr('width', 400).attr('height', 86)
     .attr('fill', INK.panel).attr('fill-opacity', 0.94)
     .attr('stroke', INK.line)
     .attr('rx', 4);
@@ -232,6 +252,9 @@ function createLegend(width, height) {
     legend.append('text').attr('x', legendX + 12).attr('y', 56).attr('fill', INK.text).attr('font-size', '8px').text(label);
     legendX += label.length * 5 + 20;
   });
+  legend.append('text').datum({ compact: false }).attr('class', 'graph-filter-note')
+    .attr('x', 0).attr('y', 72).attr('fill', INK.text).attr('font-size', '10px');
+  setFilterNote();
   return LEGEND_HEIGHT;
 }
 
@@ -271,6 +294,7 @@ export function updateData(data, options = {}) {
   if (!simulation || !g) { loadData(data, options); return; }
   if (options.minTraffic !== undefined) minTraffic = options.minTraffic;
   if (options.maxTraffic !== undefined) maxTraffic = options.maxTraffic;
+  setFilterNote();
   // Snapshots with baked positions were laid out from each other, so they line
   // up without simulating; otherwise keep the current layout and relax gently.
   const baked = hasBakedLayout(data, minTraffic, maxTraffic);
@@ -448,6 +472,7 @@ export function highlightASN(asn) {
 export function updateFilter(minVal, maxVal) {
   minTraffic = minVal !== undefined ? minVal : minTraffic;
   maxTraffic = maxVal !== undefined ? maxVal : maxTraffic;
+  setFilterNote();
   // Back on the baked filter: restore the baked layout; otherwise relax from the current one.
   if (hasBakedLayout(currentData, minTraffic, maxTraffic)) {
     applyBakedPositions(currentData.layout, currentData.nodes);

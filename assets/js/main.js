@@ -7,7 +7,8 @@ import { RIPEStatClient } from './api/ripestat.js';
 import { analyzeGateways, buildVisualizationData, computeShares, createAnalysisState, analyzeRoutesBatch, finalizeAnalysis } from './api/data-processor.js';
 import { showModal, resetModal } from './ui/modal.js';
 import { populateSidebar, setDataSourceLabel, getActiveTab, saveActiveTab, showMyASNResult } from './ui/controls.js';
-import { initTimeline, formatTimestamp } from './ui/timeline.js';
+import { initTimeline } from './ui/timeline.js';
+import { formatDate } from './ui/format.js';
 import { showProgress, updateProgress, hideProgress, showToast, onProgressCancel } from './ui/loading.js';
 import { exportNodesCSV, exportEdgesCSV, exportJSON, exportRawRoutes } from './ui/export.js';
 import { wasmSupported, createAnalysisWorker } from './wasm-bridge.js';
@@ -37,7 +38,6 @@ let ripeClient = new RIPEStatClient();
 let btrcLicensedASNs = new Set();
 let igwLicensedASNs = new Set();
 let wasmWorker = null;  // WASM analysis worker (created lazily)
-let forceGraphWarningShown = false;  // Track if CPU warning was shown for network graph
 
 const vizModules = {
   'force-graph': ForceGraph,
@@ -122,7 +122,7 @@ async function loadStaticData() {
     if (metaResponse.ok) meta = await metaResponse.json();
 
     const dateStr = meta.last_updated
-      ? new Date(meta.last_updated).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+      ? formatDate(meta.last_updated, { zone: true })
       : 'Unknown';
     latestDateStr = dateStr;
 
@@ -178,7 +178,7 @@ function setupTimeline() {
       snapshotIndex = index;
       liveData = false;
       currentData = viz;
-      setDataSourceLabel(`Snapshot: ${formatTimestamp(ts)}`);
+      setDataSourceLabel(`Snapshot: ${formatDate(ts, { zone: true })}`);
       onDataLoaded({ inPlace: true });
     },
   });
@@ -238,21 +238,6 @@ function setupTabs() {
 
 function switchTab(tabId, options = {}) {
   if (!currentData) return;
-
-  // Show CPU warning for network graph view (only once per session)
-  if (tabId === 'force-graph' && !forceGraphWarningShown) {
-    const confirmed = confirm(
-      'Warning: The Network Graph draws over a thousand networks and their connections, ' +
-      'so it needs a reasonably fast device to run smoothly.\n\n' +
-      'Note: The "Min Routes" filter is set to 100 by default. ' +
-      'To see every network, lower it to 0 in the sidebar.\n\n' +
-      'Do you want to proceed?'
-    );
-    if (!confirmed) {
-      return;  // Stay on current tab
-    }
-    forceGraphWarningShown = true;
-  }
 
   const prevMod = vizModules[activeTab];
   if (prevMod?.destroy) prevMod.destroy();
@@ -320,7 +305,7 @@ function setupButtons() {
   document.getElementById('btn-export-raw')?.addEventListener('click', () => {
     if (rawRoutes) {
       exportRawRoutes(rawRoutes);
-      showToast('success', `Raw routes downloaded (${rawRoutes.length.toLocaleString()} routes, ~${(JSON.stringify(rawRoutes).length / 1024 / 1024).toFixed(1)}MB).`);
+      showToast('success', `Raw routes downloaded (${rawRoutes.length.toLocaleString('en-US')} routes, ~${(JSON.stringify(rawRoutes).length / 1024 / 1024).toFixed(1)}MB).`);
     } else {
       showToast('warning', 'No raw routes available. Click "Fetch Latest Routes" first to download raw routes.');
     }
@@ -605,7 +590,7 @@ async function fetchLiveData() {
       const result = await wasmWorker.finalize();
       // Convert WASM output format to JS Map format expected by buildVisualizationData
       analysis = convertWasmResults(result.data, countryASNs);
-      console.log(`[WASM] Analysis complete: ${analysis.validObservations.toLocaleString()} valid observations`);
+      console.log(`[WASM] Analysis complete: ${analysis.validObservations.toLocaleString('en-US')} valid observations`);
     } else {
       analysis = finalizeAnalysis(analysisState, countryASNs);
     }
@@ -673,13 +658,13 @@ async function fetchLiveData() {
 
     currentData = vizData;
     liveData = true;
-    setDataSourceLabel(`Live data from: ${new Date().toLocaleString()}`);
+    setDataSourceLabel(`Live data from: ${formatDate(new Date(), { zone: true })}`);
     onDataLoaded();
 
     hideProgress();
     const iigCount = vizData.stats.total_iig + (vizData.stats.total_detected_iig || 0);
     const offshoreCount = (vizData.stats.total_offshore_enterprise || 0) + (vizData.stats.total_offshore_gateway || 0);
-    showToast('success', `Live data loaded! ${analysis.validObservations.toLocaleString()} observations, ${iigCount} gateways, ${offshoreCount} offshore, ${vizData.stats.total_local_company} Local Companies.`);
+    showToast('success', `Live data loaded! ${analysis.validObservations.toLocaleString('en-US')} observations, ${iigCount} gateways, ${offshoreCount} offshore, ${vizData.stats.total_local_company} Local Companies.`);
 
   } catch (err) {
     hideProgress();

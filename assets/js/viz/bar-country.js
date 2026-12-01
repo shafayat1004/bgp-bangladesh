@@ -96,10 +96,10 @@ function render() {
         tag: nets,
         segments: [{ value: c.routes, color: BAR_COLOR }],
         value: pct(c.routes),
-        detail: `of routes from abroad, ${c.routes.toLocaleString()} routes.`,
+        detail: `of routes from abroad, ${c.routes.toLocaleString('en-US')} routes.`,
         tooltip: () =>
           `<div class="tooltip-title">${flag}${countryName(c.cc)}</div>` +
-          `<div class="tooltip-row"><span class="tooltip-label">Routes:</span><span class="tooltip-value">${c.routes.toLocaleString()}</span></div>` +
+          `<div class="tooltip-row"><span class="tooltip-label">Routes:</span><span class="tooltip-value">${c.routes.toLocaleString('en-US')}</span></div>` +
           `<div class="tooltip-row"><span class="tooltip-label">Share:</span><span class="tooltip-value">${pct(c.routes)}</span></div>` +
           `<div class="tooltip-row"><span class="tooltip-label">Networks:</span><span class="tooltip-value">${c.networkCount}</span></div>` +
           `<div class="tooltip-row"><span class="tooltip-label">Largest:</span></div>` +
