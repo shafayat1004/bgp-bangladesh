@@ -2638,3 +2638,37 @@ input[type="range"]::-webkit-slider-thumb {
   .sidebar-footer-copy { display: block; margin-top: 6px; font-size: 13px; color: var(--text-muted); }
   .sidebar-footer-copy a { color: var(--accent); }
 }
+
+/* ── Notches, rounded corners and the home bar (viewport-fit=cover) ──
+   env() is 0 where a screen has none of them, so this only moves things in the
+   installed app or on a phone with a notch, mostly on its side. */
+#app {
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+}
+#app-footer { padding-bottom: max(6px, env(safe-area-inset-bottom, 0px)); }
+
+@media (max-width: 900px), (max-height: 500px) {
+  .mobile-menu-btn {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    left: calc(12px + env(safe-area-inset-left, 0px));
+  }
+  #sidebar { padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+}
+
+@media (max-width: 600px), (max-height: 500px) {
+  .mobile-menu-btn {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    left: calc(8px + env(safe-area-inset-left, 0px));
+  }
+  body.page-scroll #tab-nav { top: env(safe-area-inset-top, 0px); }
+  body.page-scroll .layered-zoom { top: calc(var(--tabs-h, 0px) + env(safe-area-inset-top, 0px)); }
+  #top-bar.search-open .site-search {
+    padding-left: max(8px, env(safe-area-inset-left, 0px));
+    padding-right: max(8px, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* The footer is hidden on a phone on its side: the history bar is the lowest. */
+@media (max-height: 500px) and (orientation: landscape) {
+  #timeline-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}

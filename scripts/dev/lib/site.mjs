@@ -38,6 +38,8 @@ const CONTENT_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.ico': 'image/x-icon',
+  '.webmanifest': 'application/manifest+json',
   '.xml': 'application/xml',
   '.pdf': 'application/pdf',
   '.md': 'text/markdown; charset=utf-8',
@@ -65,7 +67,8 @@ export function startServer({ port = 0, host = 'localhost' } = {}) {
   return new Promise((resolve) => {
     server.listen(port, host, () => {
       const { port: actual } = server.address();
-      resolve({ url: `http://localhost:${actual}/`, close: () => new Promise(r => server.close(r)) });
+      // closeAllConnections: a kept-alive browser connection would hold close() open.
+      resolve({ url: `http://localhost:${actual}/`, close: () => new Promise(r => { server.close(r); server.closeAllConnections(); }) });
     });
   });
 }
@@ -87,12 +90,13 @@ export async function launchBrowser({ headed = !!process.env.HEADED } = {}) {
  * Open the site in a fresh browser context.
  * options: viewport ('desktop' | 'phone' | 'phone-landscape', or an exact
  * { width, height }), tab (one of TABS), showIntro (leave the intro dialog
- * open), reducedMotion. Returns { page, context, errors, close }.
+ * open), reducedMotion, serviceWorker (let sw.js run; off by default, so
+ * every check sees the network answers). Returns { page, context, errors, close }.
  */
-export async function openSite(browser, baseUrl, { viewport = 'desktop', tab = 'hierarchical', showIntro = false, reducedMotion = 'no-preference' } = {}) {
+export async function openSite(browser, baseUrl, { viewport = 'desktop', tab = 'hierarchical', showIntro = false, reducedMotion = 'no-preference', serviceWorker = false } = {}) {
   const size = typeof viewport === 'string' ? VIEWPORTS[viewport] : { viewport };
   if (!size) throw new Error(`Unknown viewport "${viewport}" (use ${Object.keys(VIEWPORTS).join(', ')})`);
-  const context = await browser.newContext({ ...size, reducedMotion });
+  const context = await browser.newContext({ ...size, reducedMotion, serviceWorkers: serviceWorker ? 'allow' : 'block' });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));

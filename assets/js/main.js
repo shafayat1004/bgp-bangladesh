@@ -6,7 +6,7 @@
 import { RIPEStatClient } from './api/ripestat.js';
 import { analyzeGateways, buildVisualizationData, computeShares, createAnalysisState, analyzeRoutesBatch, finalizeAnalysis } from './api/data-processor.js';
 import { showModal, resetModal } from './ui/modal.js';
-import { populateSidebar, setDataSourceLabel, getActiveTab, saveActiveTab, showMyASNResult } from './ui/controls.js';
+import { populateSidebar, setDataSourceLabel, getActiveTab, saveActiveTab, showMyASNResult, watchConnection } from './ui/controls.js';
 import { initTimeline } from './ui/timeline.js';
 import { formatDate } from './ui/format.js';
 import { showProgress, updateProgress, hideProgress, showToast, onProgressCancel } from './ui/loading.js';
@@ -67,6 +67,14 @@ async function init() {
   setupMobileMenu();
   setupTooltip();
   setupFilters(() => (currentData ? vizModules[activeTab] : null));
+  watchConnection();
+  // Installable, and opens offline with the last data seen (sw.js). After the
+  // page has loaded, so its first download doesn't compete with the data.
+  if ('serviceWorker' in navigator) {
+    const register = () => navigator.serviceWorker.register('sw.js').catch(() => {});
+    if (document.readyState === 'complete') register();
+    else window.addEventListener('load', register, { once: true });
+  }
   
   // Start WASM loading in parallel with data loading (non-blocking)
   if (wasmSupported) {

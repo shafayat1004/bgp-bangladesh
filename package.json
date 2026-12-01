@@ -10,7 +10,8 @@
     "screenshots": "node scripts/dev/screenshots.mjs",
     "profile": "node scripts/dev/profile.mjs",
     "layout": "node scripts/precompute_layout.mjs --country BD",
-    "og-image": "node scripts/dev/og-image.mjs"
+    "og-image": "node scripts/dev/og-image.mjs",
+    "icons": "node scripts/dev/icons.mjs"
   },
   "devDependencies": {
     "axe-core": "4.14.0",

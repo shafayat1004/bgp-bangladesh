@@ -53,6 +53,7 @@ while the site still had jargon, a jumpy table and an unreadable flow chart.
 ## Layout
 
 - `index.html` – page shell: sidebar, ARIA tabs, `#viz-panel`, history slider, intro `<dialog>`, SEO metadata.
+- `sw.js` – service worker: network first for everything, the last answers kept so the site installs as an app and opens offline (`offline.html` for any other page). Every script and every file `index.html` loads goes in its `PRECACHE` list (`tests-js/service-worker.test.js` checks); change its `VERSION` when the caching changes. `manifest.webmanifest`, icons in `assets/img/` and `favicon.ico` come from `assets/img/favicon.svg` (`npm run icons`). `404.html` answers wrong addresses on GitHub Pages; `robots.txt` lives in the domain root repo (`shafayat1004.github.io`).
 - `assets/js/main.js` – wiring: data loading, tabs, filters, history slider, live fetch.
 - `assets/js/ui/filters.js` – the filter state (Min/Max Routes, categories, circle size) every view reads.
 - `assets/js/viz/*.js` – one module per tab (see the `chart-views` skill for the module contract).
@@ -75,6 +76,7 @@ D3 v7 is a global loaded from d3js.org; modules are native ES modules.
 | `npm run profile -- --check` | graph/slider performance with budgets |
 | `npm run layout` | bake Network Graph positions into the data files |
 | `npm run og-image` | regenerate `assets/img/og-image.png` |
+| `npm run icons` | redraw the app icons and `favicon.ico` from `assets/img/favicon.svg` |
 | `python -m unittest discover -s tests -p "test_*.py"` | pipeline tests |
 
 The dev scripts use installed Chrome, or Playwright's Chromium (`npx playwright install chromium`).

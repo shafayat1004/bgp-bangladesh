@@ -634,3 +634,24 @@ test('filters survive a date step and a tab switch', async () => {
   assert.equal(before.minRoutes, '500');
   await site.close();
 });
+
+test('installed or offline: the service worker opens the last data without a connection', async () => {
+  // Its own server, shut down to go offline: Playwright's offline switch alone
+  // doesn't hold for a restarted service worker. The switch still sets
+  // navigator.onLine, which the data label reads.
+  const own = await startServer();
+  const site = await openSite(browser, own.url, { viewport: 'phone', tab: 'hierarchical', serviceWorker: true });
+  const { page, context } = site;
+  await page.waitForFunction(() => navigator.serviceWorker?.controller, null, { timeout: 15000 });
+  const label = await page.textContent('#data-source-label');
+  await own.close();
+  await context.setOffline(true);
+  await page.reload();
+  await page.waitForSelector('#viz-panel .layered-box', { timeout: 15000 });
+  assert.equal(await page.textContent('#data-source-label'), `${label} (offline)`);
+  // Any other page of the site offline: the offline page, with a way to the start page.
+  await page.goto(`${own.url}no-such-page/`);
+  assert.match(await page.textContent('h1'), /You're offline/);
+  assert.equal(await page.getAttribute('main a', 'href'), own.url);
+  await site.close();
+});
