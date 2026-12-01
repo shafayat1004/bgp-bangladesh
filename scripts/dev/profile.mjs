@@ -4,7 +4,10 @@
  * and dragging the history slider, clicking a node, and zooming, panning and
  * hovering over the graph.
  *
- * Usage: npm run profile [-- --viewport phone --json --check]
+ * Usage: npm run profile [-- --viewport phone --cpu 6 --json --check]
+ *   --cpu N  slow the page's CPU N times once it has loaded (Chrome's DevTools
+ *            throttling): about 4 for a mid-range phone, 6 for a low-end one.
+ *            The budgets below are for an unthrottled run.
  *   --json   also write .dev-output/profile.json
  *   --check  exit 1 when a budget below is exceeded (use before committing
  *            changes to the graph, the slider or chart CSS)
@@ -82,10 +85,20 @@ async function stepSlider(page, buttonId) {
 
 const server = await startServer();
 const browser = await launchBrowser();
-const results = { viewport: args.viewport, bakedLayout: dataHasBakedLayout() };
+const cpuRate = Number(args.cpu) || 1;
+const results = { viewport: args.viewport, cpuRate, bakedLayout: dataHasBakedLayout() };
+
+async function open(tab) {
+  const site = await openSite(browser, server.url, { viewport: args.viewport, tab });
+  if (cpuRate > 1) {
+    const cdp = await site.page.context().newCDPSession(site.page);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpuRate });
+  }
+  return site;
+}
 try {
   // 1. Open the Network Graph from another tab.
-  let site = await openSite(browser, server.url, { viewport: args.viewport, tab: 'hierarchical' });
+  let site = await open('hierarchical');
   let { page } = site;
   await installProbe(page);
   await resetProbe(page);
@@ -145,7 +158,7 @@ try {
   await site.close();
 
   // 6. Layered View slider step.
-  site = await openSite(browser, server.url, { viewport: args.viewport, tab: 'hierarchical' });
+  site = await open('hierarchical');
   page = site.page;
   await installProbe(page);
   await resetProbe(page);
@@ -154,7 +167,7 @@ try {
 
   // 7. Wheel zoom, drag pan and hover over the Network Graph. Every frame
   // repaints all lines, so this is where costly strokes show up.
-  site = await openSite(browser, server.url, { viewport: args.viewport, tab: 'force-graph' });
+  site = await open('force-graph');
   page = site.page;
   await page.waitForTimeout(1000);
   const graph = await page.locator('#force-svg').boundingBox();
@@ -195,7 +208,7 @@ const rows = [
   ['graph pan: frame ms (90th percentile)', r.graphPan.p90Ms],
   ['graph hover: frame ms (90th percentile)', r.graphHover.p90Ms],
 ];
-console.log(`Profile (${r.viewport}, baked layout in data: ${r.bakedLayout ? 'yes' : 'no - run npm run layout'})\n`);
+console.log(`Profile (${r.viewport}${r.cpuRate > 1 ? `, CPU ${r.cpuRate}x slower` : ''}, baked layout in data: ${r.bakedLayout ? 'yes' : 'no - run npm run layout'})\n`);
 let failed = 0;
 for (const [name, value] of rows) {
   const budget = BUDGETS[name];

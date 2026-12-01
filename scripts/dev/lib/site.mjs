@@ -4,8 +4,8 @@
  *  - startServer(): serves the repo with caching off, so a reload always runs
  *    the code on disk
  *  - launchBrowser(): installed Chrome if present, else Playwright's Chromium
- *  - openSite(): the site loaded and ready to inspect (intro dismissed, the
- *    Network Graph CPU warning accepted, a chosen tab open, errors collected)
+ *  - openSite(): the site loaded and ready to inspect (intro dismissed,
+ *    confirm prompts accepted, a chosen tab open, errors collected)
  */
 
 import http from 'node:http';
@@ -99,7 +99,7 @@ export async function openSite(browser, baseUrl, { viewport = 'desktop', tab = '
   page.on('console', m => { if (m.type() === 'error' && !IGNORED_ERRORS.test(`${m.text()} ${m.location()?.url || ''}`)) errors.push(m.text()); });
 
   await context.addInitScript(({ tab, showIntro }) => {
-    window.confirm = () => true;   // Network Graph CPU warning, live-fetch prompt
+    window.confirm = () => true;   // live-fetch prompt
     try {
       localStorage.removeItem('bgp_bd_prefs');   // default filters every run
       localStorage.setItem('bgp_bd_active_tab', tab);

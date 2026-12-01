@@ -37,7 +37,6 @@ let ripeClient = new RIPEStatClient();
 let btrcLicensedASNs = new Set();
 let igwLicensedASNs = new Set();
 let wasmWorker = null;  // WASM analysis worker (created lazily)
-let forceGraphWarningShown = false;  // Track if CPU warning was shown for network graph
 
 const vizModules = {
   'force-graph': ForceGraph,
@@ -238,21 +237,6 @@ function setupTabs() {
 
 function switchTab(tabId, options = {}) {
   if (!currentData) return;
-
-  // Show CPU warning for network graph view (only once per session)
-  if (tabId === 'force-graph' && !forceGraphWarningShown) {
-    const confirmed = confirm(
-      'Warning: The Network Graph draws over a thousand networks and their connections, ' +
-      'so it needs a reasonably fast device to run smoothly.\n\n' +
-      'Note: The "Min Routes" filter is set to 100 by default. ' +
-      'To see every network, lower it to 0 in the sidebar.\n\n' +
-      'Do you want to proceed?'
-    );
-    if (!confirmed) {
-      return;  // Stay on current tab
-    }
-    forceGraphWarningShown = true;
-  }
 
   const prevMod = vizModules[activeTab];
   if (prevMod?.destroy) prevMod.destroy();
