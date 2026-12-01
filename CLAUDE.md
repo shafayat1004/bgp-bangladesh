@@ -53,7 +53,8 @@ while the site still had jargon, a jumpy table and an unreadable flow chart.
 ## Layout
 
 - `index.html` – page shell: sidebar, ARIA tabs, `#viz-panel`, history slider, intro `<dialog>`, SEO metadata.
-- `sw.js` – service worker: network first for everything, the last answers kept so the site installs as an app and opens offline (`offline.html` for any other page). Every script and every file `index.html` loads goes in its `PRECACHE` list (`tests-js/service-worker.test.js` checks); change its `VERSION` when the caching changes. `manifest.webmanifest`, icons in `assets/img/` and `favicon.ico` come from `assets/img/favicon.svg` (`npm run icons`). `404.html` answers wrong addresses on GitHub Pages; `robots.txt` lives in the domain root repo (`shafayat1004.github.io`).
+- `sw.js` – service worker: network first for everything, the last answers kept so the site installs as an app and opens offline (`offline.html` for any other page). Every script and every file `index.html` loads goes in its `PRECACHE` list (`tests-js/service-worker.test.js` checks); change its `VERSION` when the caching changes. `manifest.webmanifest`, icons in `assets/img/` and `favicon.ico` come from `assets/img/favicon.svg` (`npm run icons`). `404.html` answers wrong addresses on GitHub Pages; `robots.txt` and the root `llms.txt` live in the domain root repo (`shafayat1004.github.io`).
+- `llms.txt` – what the site and its data files are, for AI tools (llmstxt.org); update it when a data file or category changes (`tests-js/llms-txt.test.js` checks its links).
 - `assets/js/main.js` – wiring: data loading, tabs, filters, history slider, live fetch.
 - `assets/js/ui/filters.js` – the filter state (Min/Max Routes, categories, circle size) every view reads.
 - `assets/js/viz/*.js` – one module per tab (see the `chart-views` skill for the module contract).
