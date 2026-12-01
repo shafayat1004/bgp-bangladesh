@@ -569,7 +569,7 @@ export class RIPEStatClient {
           if (onProgress) {
             onProgress({
               step: 2, totalSteps: 4,
-              message: `Fetching BGP routes (${completed}/${totalBatches} batches, ${totalRouteCount.toLocaleString()} routes)…`,
+              message: `Fetching BGP routes (${completed}/${totalBatches} batches, ${totalRouteCount.toLocaleString('en-US')} routes)…`,
               progress: (completed + failed) / totalBatches,
               completed, failed, total: totalBatches,
               eta: Math.ceil(remaining),
@@ -591,7 +591,7 @@ export class RIPEStatClient {
           if (onProgress) {
             onProgress({
               step: 2, totalSteps: 4,
-              message: `Fetching BGP routes (${completed}/${totalBatches} batches, ${totalRouteCount.toLocaleString()} routes)…`,
+              message: `Fetching BGP routes (${completed}/${totalBatches} batches, ${totalRouteCount.toLocaleString('en-US')} routes)…`,
               progress: (completed + failed) / totalBatches,
               completed, failed, total: totalBatches,
               eta: Math.ceil(remaining),
@@ -609,7 +609,7 @@ export class RIPEStatClient {
     if (onProgress) {
       onProgress({
         step: 2, totalSteps: 4,
-        message: `BGP routes fetched: ${totalRouteCount.toLocaleString()} routes from ${completed} batches` +
+        message: `BGP routes fetched: ${totalRouteCount.toLocaleString('en-US')} routes from ${completed} batches` +
           (failed > 0 ? ` (${failed} batches failed)` : ''),
         progress: 1, complete: true,
       });

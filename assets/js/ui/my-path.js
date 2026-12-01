@@ -139,7 +139,7 @@ export function renderMyPath(el, lookup, path, { hiddenBy, onShowAll, highlighte
   }
 
   if (hiddenBy === 'filter') {
-    para(card, `It's hidden by the Min/Max Routes filter right now (it has ${(node.traffic || 0).toLocaleString()} routes).`);
+    para(card, `It's hidden by the Min/Max Routes filter right now (it has ${(node.traffic || 0).toLocaleString('en-US')} routes).`);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'btn btn-outline btn-small';

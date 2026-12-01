@@ -151,7 +151,7 @@ function buildDetailPanel(n) {
         <td title="${attr(c.fullName)}">${cf}${c.name}</td>
         <td>${cf}${c.country || '-'}</td>
         <td><span class="type-badge ${TYPE_CLASSES[c.type] || ''}">${TYPE_LABELS[c.type] || c.type}</span></td>
-        <td class="num">${c.count.toLocaleString()}</td>
+        <td class="num">${c.count.toLocaleString('en-US')}</td>
       </tr>`;
     }
     html += '</tbody></table>';
@@ -241,7 +241,7 @@ function buildDetailPanel(n) {
 
         <div class="detail-section">
           <div class="detail-section-title">Routes seen${termHelp('routes-seen')}</div>
-          <div class="detail-row"><span class="detail-label">Routes:</span><span class="detail-value">${(n.traffic || 0).toLocaleString()}</span></div>
+          <div class="detail-row"><span class="detail-label">Routes:</span><span class="detail-value">${(n.traffic || 0).toLocaleString('en-US')}</span></div>
           ${n.rank ? `<div class="detail-row"><span class="detail-label">Rank:</span><span class="detail-value">#${n.rank} among ${(CATEGORY_PLURALS[n.type] || 'its category').toLowerCase()}</span></div>` : ''}
           <div class="detail-row"><span class="detail-label">Share${termHelp('share')}:</span><span class="detail-value">${(n.percentage || 0).toFixed(2)}%</span></div>
         </div>
@@ -302,7 +302,7 @@ function renderNodesTable() {
   const footer = document.getElementById('table-footer');
 
   const columns = [
-    { key: 'rank', label: 'Rank', numeric: true, width: '56px' },
+    { key: 'rank', label: 'Rank', numeric: true, width: '100px', term: 'rank' },
     { key: 'asn', label: 'ASN', numeric: false, width: '100px', term: 'asn' },
     { key: 'name', label: 'Network', numeric: false },
     { key: 'country', label: 'Registered', numeric: false, width: '124px', term: 'registered' },
@@ -377,7 +377,7 @@ function renderNodesTable() {
       <td class="${geoClass}">${geoDisplay}</td>
       <td>${peerDisplay}</td>
       <td><span class="type-badge ${TYPE_CLASSES[n.type] || ''}">${TYPE_LABELS[n.type] || n.type}</span></td>
-      <td class="num">${(n.traffic || 0).toLocaleString()}</td>
+      <td class="num">${(n.traffic || 0).toLocaleString('en-US')}</td>
       <td class="num">${(n.percentage || 0).toFixed(2)}%</td>
     </tr>`;
 
@@ -420,7 +420,7 @@ function renderNodesTable() {
   });
 
   footer.innerHTML = `
-    <span>Showing ${rows.length > 0 ? currentPage * pageSize + 1 : 0}-${Math.min((currentPage + 1) * pageSize, rows.length)} of ${rows.length} &middot; Click a row for details</span>
+    <span>Showing ${rows.length > 0 ? currentPage * pageSize + 1 : 0}-${Math.min((currentPage + 1) * pageSize, rows.length)} of ${rows.length.toLocaleString('en-US')} &middot; Click a row for details</span>
     <div class="table-pagination">
       <button class="btn btn-small" id="page-prev" ${currentPage === 0 ? 'disabled' : ''}>Prev</button>
       <span>Page ${currentPage + 1} / ${totalPages}</span>
@@ -506,12 +506,12 @@ function renderEdgesTable() {
       <td>${tf}AS${r.target}</td>
       <td title="${attr(`${r.target_full} (AS${r.target})`)}">${tf}${r.target_name}</td>
       <td><span class="type-badge ${typeCls}">${r.edge_type}</span></td>
-      <td class="num">${r.count.toLocaleString()}</td>
+      <td class="num">${r.count.toLocaleString('en-US')}</td>
     </tr>`;
   }).join('');
 
   footer.innerHTML = `
-    <span>Showing ${rows.length > 0 ? currentPage * pageSize + 1 : 0}-${Math.min((currentPage + 1) * pageSize, rows.length)} of ${rows.length}</span>
+    <span>Showing ${rows.length > 0 ? currentPage * pageSize + 1 : 0}-${Math.min((currentPage + 1) * pageSize, rows.length)} of ${rows.length.toLocaleString('en-US')}</span>
     <div class="table-pagination">
       <button class="btn btn-small" id="page-prev" ${currentPage === 0 ? 'disabled' : ''}>Prev</button>
       <span>Page ${currentPage + 1} / ${totalPages}</span>

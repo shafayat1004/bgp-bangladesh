@@ -5,6 +5,7 @@
 
 import { countryToFlag } from './names.js';
 import { termHelp } from './glossary.js';
+import { formatCount } from './format.js';
 
 const PREFS_KEY = 'bgp_bd_prefs';
 const TAB_KEY = 'bgp_bd_active_tab';
@@ -56,7 +57,7 @@ function formatASNItem(n) {
   return `
     <span class="asn-name">${flag ? flag + ' ' : ''}#${n.rank} ${name}</span>
     <span class="asn-details">${desc}${n.country ? ` (${n.country})` : ''}</span>
-    <span class="asn-traffic">${n.traffic.toLocaleString()} routes &bull; ${(n.percentage || 0).toFixed(1)}%</span>
+    <span class="asn-traffic">${n.traffic.toLocaleString('en-US')} routes &bull; ${(n.percentage || 0).toFixed(1)}%</span>
   `;
 }
 
@@ -73,28 +74,28 @@ export function populateSidebar(data, onNodeClick) {
     statsEl.innerHTML = `
       <div class="stat">
         <div class="stat-label">Route observations${termHelp('observations')}</div>
-        <div class="stat-value">${(s.valid_observations || s.total_traffic || 0).toLocaleString()}</div>
+        <div class="stat-value">${(s.valid_observations || s.total_traffic || 0).toLocaleString('en-US')}</div>
       </div>
       <div class="stat-row">
         <div class="stat stat-mini">
           <div class="stat-label">Local companies${termHelp('local-company')}</div>
-          <div class="stat-value">${s.total_local_company || 0}</div>
+          <div class="stat-value">${formatCount(s.total_local_company)}</div>
         </div>
         <div class="stat stat-mini">
           <div class="stat-label">IIGs${termHelp('iig')}</div>
-          <div class="stat-value">${s.total_iig || 0}</div>
+          <div class="stat-value">${formatCount(s.total_iig)}</div>
         </div>
         <div class="stat stat-mini">
           <div class="stat-label">International networks${termHelp('outside')}</div>
-          <div class="stat-value">${s.total_outside || 0}</div>
+          <div class="stat-value">${formatCount(s.total_outside)}</div>
         </div>
-        ${detectedCount > 0 ? `<div class="stat stat-mini"><div class="stat-label">Detected gateways${termHelp('detected-iig')}</div><div class="stat-value">${detectedCount}</div></div>` : ''}
-        ${offshoreEntCount > 0 ? `<div class="stat stat-mini"><div class="stat-label">Offshore enterprises${termHelp('offshore-enterprise')}</div><div class="stat-value">${offshoreEntCount}</div></div>` : ''}
-        ${offshoreGwCount > 0 ? `<div class="stat stat-mini"><div class="stat-label">Offshore gateways${termHelp('offshore-gateway')}</div><div class="stat-value">${offshoreGwCount}</div></div>` : ''}
+        ${detectedCount > 0 ? `<div class="stat stat-mini"><div class="stat-label">Detected gateways${termHelp('detected-iig')}</div><div class="stat-value">${formatCount(detectedCount)}</div></div>` : ''}
+        ${offshoreEntCount > 0 ? `<div class="stat stat-mini"><div class="stat-label">Offshore enterprises${termHelp('offshore-enterprise')}</div><div class="stat-value">${formatCount(offshoreEntCount)}</div></div>` : ''}
+        ${offshoreGwCount > 0 ? `<div class="stat stat-mini"><div class="stat-label">Offshore gateways${termHelp('offshore-gateway')}</div><div class="stat-value">${formatCount(offshoreGwCount)}</div></div>` : ''}
       </div>
       <div class="stat">
         <div class="stat-label">Connections${termHelp('connection')}</div>
-        <div class="stat-value">${s.total_edges || 0}</div>
+        <div class="stat-value">${formatCount(s.total_edges)}</div>
       </div>
     `;
   }
