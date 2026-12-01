@@ -113,11 +113,11 @@ function render() {
           { value: g.international, color: INTL_COLOR },
           { value: g.local, color: LOCAL_COLOR },
         ],
-        value: g.total.toLocaleString(),
-        detail: `routes, ${pct(g.total)} of all. ${g.international.toLocaleString()} with international networks, ${g.local.toLocaleString()} with local networks.`,
+        value: g.total.toLocaleString('en-US'),
+        detail: `routes, ${pct(g.total)} of all. ${g.international.toLocaleString('en-US')} with international networks, ${g.local.toLocaleString('en-US')} with local networks.`,
         tooltip: () => buildNodeTooltipHtml(g.node, TYPE_LABELS) +
-          `<div class="tooltip-row"><span class="tooltip-label">With international networks:</span><span class="tooltip-value">${g.international.toLocaleString()}</span></div>` +
-          `<div class="tooltip-row"><span class="tooltip-label">With local networks:</span><span class="tooltip-value">${g.local.toLocaleString()}</span></div>`,
+          `<div class="tooltip-row"><span class="tooltip-label">With international networks:</span><span class="tooltip-value">${g.international.toLocaleString('en-US')}</span></div>` +
+          `<div class="tooltip-row"><span class="tooltip-label">With local networks:</span><span class="tooltip-value">${g.local.toLocaleString('en-US')}</span></div>`,
       };
     }),
   });

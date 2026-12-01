@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { overviewLayers, ZOOM_LEVELS, DEFAULT_ZOOM, LOCAL_CAP } from '../assets/js/viz/hierarchical.js';
+import { overviewLayers, layerCount, ZOOM_LEVELS, DEFAULT_ZOOM, LOCAL_CAP } from '../assets/js/viz/hierarchical.js';
 
 const data = {
   nodes: [
@@ -72,4 +72,10 @@ test('ZOOM_LEVELS: three sizes, default names and shares', () => {
   assert.equal(DEFAULT_ZOOM, 1);
   assert.equal(ZOOM_LEVELS[DEFAULT_ZOOM].label, 'Names and shares');
   assert.equal(LOCAL_CAP, 40);
+});
+
+test('layerCount: says "of" the snapshot total only when filters hide some', () => {
+  assert.equal(layerCount(1371, 1373), '1,371 of 1,373');
+  assert.equal(layerCount(1373, 1373), '1,373');
+  assert.equal(layerCount(33, undefined), '33');
 });
