@@ -44,7 +44,24 @@ export function saveActiveTab(tabId) {
 
 export function setDataSourceLabel(text) {
   const el = document.getElementById('data-source-label');
-  if (el) el.textContent = text;
+  if (!el) return;
+  el.dataset.text = text;
+  el.textContent = dataLabelText(text, globalThis.navigator?.onLine !== false);
+}
+
+/** Offline, the data on screen is what the service worker kept (sw.js). Exported for unit testing. */
+export function dataLabelText(text, online) {
+  return online ? text : `${text} (offline)`;
+}
+
+/** Say "(offline)" in the data label while the connection is gone. */
+export function watchConnection() {
+  const update = () => {
+    const el = document.getElementById('data-source-label');
+    if (el?.dataset.text) setDataSourceLabel(el.dataset.text);
+  };
+  window.addEventListener('online', update);
+  window.addEventListener('offline', update);
 }
 
 /**
