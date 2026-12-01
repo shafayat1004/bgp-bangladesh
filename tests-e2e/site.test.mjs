@@ -34,6 +34,19 @@ test('every view renders without console errors (desktop and phone)', async () =
   }
 });
 
+test('chart labels show friendly names, not registry handles', async () => {
+  // "SOCOM-AS-AP Sayem Online Communication" read as noise on the graph.
+  const site = await openSite(browser, server.url, { tab: 'force-graph' });
+  const handle = /\b[A-Z0-9]+(?:-[A-Z0-9]+)*-AS(?:-[A-Z]+)*\s/;
+  for (const tab of ['force-graph', 'sankey']) {
+    await switchTab(site.page, tab);
+    const labels = await site.page.$$eval('#viz-panel svg text', ts => ts.map(t => t.textContent));
+    assert.ok(labels.length > 20, `${tab}: only ${labels.length} labels`);
+    assert.deepEqual(labels.filter(l => handle.test(l)).slice(0, 3), [], `${tab} shows registry handles`);
+  }
+  await site.close();
+});
+
 test('Network Graph opens without a confirm prompt and says which networks it shows', async () => {
   // The baked layout made the "needs a fast device" confirm() unnecessary (#63).
   const site = await openSite(browser, server.url, { tab: 'hierarchical' });

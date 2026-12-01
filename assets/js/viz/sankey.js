@@ -4,7 +4,7 @@
  */
 
 import { CATEGORY_LABELS } from '../ui/glossary.js';
-import { countryToFlag } from '../ui/names.js';
+import { countryToFlag, friendlyName } from '../ui/names.js';
 import { buildNodeTooltipHtml, buildEdgeTooltipHtml, showTooltip, moveTooltip, endHover } from '../ui/tooltip.js';
 import { makeChartAccessible } from '../ui/chart-a11y.js';
 import { CATEGORY_COLORS, LINK_COLORS, INK } from '../ui/colors.js';
@@ -253,7 +253,7 @@ function render() {
 
       if (pos.len > 10) {
         const flag = node?.country ? countryToFlag(node.country) + ' ' : '';
-        const labelText = `${flag}${node?.name || `AS${asn}`}`;
+        const labelText = `${flag}${node ? friendlyName(node) : `AS${asn}`}`;
         if (isLandscape) {
           const isFirst = col.flow === 0;
           const lx = isFirst ? pos.flow + thickness + 5 : pos.flow - 5;

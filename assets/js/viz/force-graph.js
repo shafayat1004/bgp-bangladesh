@@ -5,7 +5,7 @@
  */
 
 import { CATEGORY_LABELS } from '../ui/glossary.js';
-import { countryToFlag } from '../ui/names.js';
+import { countryToFlag, friendlyName } from '../ui/names.js';
 import { buildNodeTooltipHtml, showTooltip, moveTooltip, endHover } from '../ui/tooltip.js';
 import { selectGraph, bandPosition, createSimulation, configureForces, hasBakedLayout, applyBakedPositions } from './force-layout.js';
 import { makeChartAccessible } from '../ui/chart-a11y.js';
@@ -395,7 +395,7 @@ function render({ alpha = 1 } = {}) {
     .attr('dy', d => Math.max(5, Math.sqrt(d.traffic / 100) * (currentNodeSize / 10)) + 14)
     .text(d => {
       const flag = d.country ? countryToFlag(d.country) : '';
-      return `${flag} ${d.name || `AS${d.asn}`}`;
+      return `${flag} ${friendlyName(d)}`;
     })
     .style('display', labelsDuringLayout ? 'block' : 'none');
 
