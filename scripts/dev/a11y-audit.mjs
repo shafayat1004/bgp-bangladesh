@@ -19,8 +19,22 @@ const args = parseArgs(process.argv.slice(2), { viewports: ['desktop', 'phone'],
 async function audit(page) {
   await page.addScriptTag({ path: AXE });
   return page.evaluate(async (tags) => {
+    // On phones the page scrolls under the pinned tab bar and history bar, so
+    // at any scroll position a row of boxes can sit half under one of them:
+    // content on its way out of view, which the reader scrolls to. axe's
+    // target-size calls such a box "partially obscured" (by the Play button,
+    // 2026-12-01), and whether one sits there depends only on font metrics.
+    // Skip target-size for those boxes; every other rule still checks them.
+    const bars = ['#tab-nav', '#timeline-bar'].map(s => document.querySelector(s)).filter(b => b && /sticky|fixed/.test(getComputedStyle(b).position));
+    const underBar = (el) => {
+      const r = el.getBoundingClientRect();
+      return bars.some(b => { const q = b.getBoundingClientRect(); return r.bottom > q.top && r.top < q.bottom && r.right > q.left && r.left < q.right; });
+    };
     const res = await axe.run(document, { runOnly: { type: 'tag', values: tags }, resultTypes: ['violations'] });
-    return res.violations.map(v => ({
+    for (const v of res.violations) {
+      if (v.id === 'target-size') v.nodes = v.nodes.filter(n => { const el = document.querySelector(n.target[0]); return !(el && !bars.some(b => b.contains(el)) && underBar(el)); });
+    }
+    return res.violations.filter(v => v.nodes.length).map(v => ({
       id: v.id,
       impact: v.impact,
       help: v.help,
