@@ -32,6 +32,8 @@ const BUDGETS = {
   // even without dashes; dashes at a fixed screen size made it 340-420 ms.
   'graph zoomed in: zoom frame ms (90th percentile)': 50,
   'graph zoomed in: pan frame ms (90th percentile)': 50,
+  // One repaint with the dashes back when a gesture ends: ~20 ms zoomed in.
+  'graph zoomed in: repaint on release ms': 100,
 };
 
 const args = parseArgs(process.argv.slice(2), { viewport: 'desktop' });
@@ -61,6 +63,22 @@ const probe = (page) => page.evaluate(() => {
 });
 const resetProbe = (page) => page.evaluate(() => window.__probe.reset());
 const twoFrames = (page) => page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+
+// The nearest point to (x, y) with only the graph's background under it. A
+// drag that starts on a network moves that network instead of panning, and
+// where networks sit shifts whenever the layout or the legend changes.
+async function emptySpot(page, x, y) {
+  return page.evaluate(([x0, y0]) => {
+    for (let r = 0; r < 200; r += 6) {
+      for (let a = 0; a < 360; a += 30) {
+        const x = x0 + r * Math.cos(a * Math.PI / 180), y = y0 + r * Math.sin(a * Math.PI / 180);
+        if (document.elementFromPoint(x, y)?.id === 'force-svg') return [x, y];
+        if (!r) break;
+      }
+    }
+    return [x0, y0];
+  }, [x, y]);
+}
 
 // Time between animation frames while an input sequence runs.
 async function frameTimes(page, run) {
@@ -181,9 +199,11 @@ try {
     for (let i = 0; i < 20; i++) { await page.mouse.wheel(0, i < 10 ? -60 : 60); await page.waitForTimeout(16); }
   });
   await page.waitForTimeout(300);   // zoom end restyles the dashes once
+  const [px, py] = await emptySpot(page, cx, cy);
+  await page.mouse.move(px, py);
   results.graphPan = await frameTimes(page, async () => {
     await page.mouse.down();
-    for (let i = 0; i < 40; i++) await page.mouse.move(cx + i * 5, cy + i * 2);
+    for (let i = 0; i < 40; i++) await page.mouse.move(px + i * 5, py + i * 2);
     await page.mouse.up();
   });
   results.graphHover = await frameTimes(page, async () => {
@@ -207,11 +227,18 @@ try {
     for (let i = 0; i < 20; i++) { await page.mouse.wheel(0, i < 10 ? -40 : 40); await page.waitForTimeout(16); }
   });
   await page.waitForTimeout(300);
+  // Frames while the finger or mouse moves; links are solid then. Releasing
+  // brings the dashes back in one repaint, timed on its own.
+  const [zx, zy] = await emptySpot(page, lx, ly);
+  await page.mouse.move(zx, zy);
+  await page.mouse.down();
   results.zoomedInPan = await frameTimes(page, async () => {
-    await page.mouse.down();
-    for (let i = 0; i < 40; i++) await page.mouse.move(lx + i * 4, ly + i * 2);
-    await page.mouse.up();
+    for (let i = 0; i < 40; i++) await page.mouse.move(zx + i * 4, zy + i * 2);
   });
+  const released = Date.now();
+  await page.mouse.up();
+  await twoFrames(page);
+  results.zoomedInRelease = Date.now() - released;
   await site.close();
 } finally {
   await browser.close();
@@ -236,6 +263,7 @@ const rows = [
   ['graph hover: frame ms (90th percentile)', r.graphHover.p90Ms],
   ['graph zoomed in: zoom frame ms (90th percentile)', r.zoomedInZoom.p90Ms],
   ['graph zoomed in: pan frame ms (90th percentile)', r.zoomedInPan.p90Ms],
+  ['graph zoomed in: repaint on release ms', r.zoomedInRelease],
 ];
 console.log(`Profile (${r.viewport}${r.cpuRate > 1 ? `, CPU ${r.cpuRate}x slower` : ''}, baked layout in data: ${r.bakedLayout ? 'yes' : 'no - run npm run layout'})\n`);
 let failed = 0;
