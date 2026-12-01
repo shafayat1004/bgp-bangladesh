@@ -26,6 +26,7 @@ import * as Hierarchical from './viz/hierarchical.js';
 import * as Table from './viz/table.js';
 import * as BarGateway from './viz/bar-gateway.js';
 import * as BarCountry from './viz/bar-country.js';
+import { watchTabStrip, revealTab } from './ui/tab-strip.js';
 
 const COUNTRY = 'BD';
 let currentData = null;
@@ -218,6 +219,8 @@ function onDataLoaded({ inPlace = false } = {}) {
 // ────────────────────────────────────────
 
 function setupTabs() {
+  const nav = document.getElementById('tab-nav');
+  if (nav) watchTabStrip(nav);
   const tabs = [...document.querySelectorAll('.tab-btn')];
   tabs.forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -286,6 +289,9 @@ function highlightTab(tabId) {
     btn.tabIndex = selected ? 0 : -1;
     if (selected) document.getElementById('viz-panel')?.setAttribute('aria-labelledby', btn.id);
   });
+  const nav = document.getElementById('tab-nav');
+  const active = nav?.querySelector('.tab-btn.active');
+  if (active) revealTab(nav, active);
 }
 
 // ────────────────────────────────────────
@@ -326,10 +332,12 @@ function setupButtons() {
     }
   });
 
-  document.getElementById('btn-show-intro')?.addEventListener('click', () => {
-    resetModal();
-    showModal(true);
-  });
+  for (const id of ['btn-show-intro', 'btn-show-intro-menu']) {
+    document.getElementById(id)?.addEventListener('click', () => {
+      resetModal();
+      showModal(true);
+    });
+  }
 
   document.getElementById('btn-reset-view')?.addEventListener('click', () => {
     const mod = vizModules[activeTab];
@@ -377,7 +385,9 @@ function setupMobileMenu() {
     if (main) main.inert = isMobile() && open;
     // Prevent body scroll when sidebar is open on mobile
     document.body.style.overflow = open && isMobile() ? 'hidden' : '';
-    if (moveFocus) (open ? sidebar.querySelector('button, input') : mobileMenuBtn)?.focus();
+    // The first control that shows (the About link in the header shows only on phones on their side).
+    const first = () => [...sidebar.querySelectorAll('button, input')].find(el => el.getClientRects().length);
+    if (moveFocus) (open ? first() : mobileMenuBtn)?.focus();
   };
   setOpen(false);
 
