@@ -2189,6 +2189,10 @@ input[type="range"]::-webkit-slider-thumb {
   #sidebar-header {
     padding-left: 56px;
   }
+
+  /* "Static data from: 1 Dec 2026, 09:20 Dhaka time" takes two lines here and
+     "Snapshot: ..." one: keep room for two so a date step moves nothing. */
+  #data-source-label { min-height: 2.6em; line-height: 1.3; }
   
   /* Phones: hide the title bar visually (it holds the page's h1, so it stays
      for screen readers) and put the tabs between the menu and search buttons
