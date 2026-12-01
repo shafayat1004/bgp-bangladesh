@@ -489,7 +489,7 @@ export function renderPathView(container, opts) {
     changes.hidden = !m.fromHistory;
     o.onMarks?.(m.fromHistory ? [...new Set(m.cards.events.map(e => m.history.snapshots[e.pos]))] : []);
     if (!m.fromHistory) return;
-    el('h3', 'layered-path-col-title', changes).textContent = 'Changes this week';
+    el('h3', 'layered-path-col-title', changes).textContent = 'Changes this week (Dhaka time)';
     const events = [...m.cards.events].reverse();   // newest first
     if (!events.length) {
       el('p', 'layered-changes-empty', changes).textContent = 'No gateway or connection changes in this range.';

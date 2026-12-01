@@ -60,6 +60,13 @@ export function overviewLayers(data, { minTraffic = DEFAULT_MIN_ROUTES, maxTraff
   return layers;
 }
 
+/** "1,371", or "1,371 of 1,373" when filters hide some of the category. */
+export function layerCount(shown, total) {
+  return shown < (total || 0)
+    ? `${shown.toLocaleString('en-US')} of ${total.toLocaleString('en-US')}`
+    : shown.toLocaleString('en-US');
+}
+
 const isPage = (scroller) => scroller === document.scrollingElement;
 const viewTop = (scroller) => (isPage(scroller) ? 0 : scroller.getBoundingClientRect().top);
 
@@ -332,11 +339,16 @@ function render({ keepAnchor = false, scrollTop = null } = {}) {
 
   if (!layers.length) el('p', 'layered-empty', root).textContent = 'No networks match the current filters.';
 
+  // Networks per category in the whole snapshot, so a filtered count reads
+  // "1,371 of 1,373" instead of contradicting the menu's total.
+  const totals = {};
+  for (const n of currentData.nodes) totals[n.type] = (totals[n.type] || 0) + 1;
+
   for (const layer of layers) {
     const section = el('section', 'layered-layer', root);
     section.dataset.type = layer.type;
     const h = el('h3', 'layered-layer-title', section);
-    h.innerHTML = `<span class="layered-swatch" aria-hidden="true"></span>${CATEGORY_PLURALS[layer.type]} ${termHelp(layer.type)} <span class="layered-count">${layer.nodes.length.toLocaleString('en-US')}</span>`;
+    h.innerHTML = `<span class="layered-swatch" aria-hidden="true"></span>${CATEGORY_PLURALS[layer.type]} ${termHelp(layer.type)} <span class="layered-count">${layerCount(layer.nodes.length, totals[layer.type])}</span>`;
     h.querySelector('.layered-swatch').style.background = CATEGORY_COLORS[layer.type];
     const short = GLOSSARY[layer.type]?.short;
     if (short) el('p', 'layered-layer-note', section).textContent = firstSentence(short);

@@ -181,7 +181,7 @@ export function buildNodeTooltipHtml(d, typeLabels = CATEGORY_LABELS) {
   html += `<div class="tooltip-row"><span class="tooltip-label">Category:</span><span class="tooltip-value">${typeLabel}</span></div>`;
 
   if (d.traffic !== undefined) {
-    html += `<div class="tooltip-row"><span class="tooltip-label">Routes seen:</span><span class="tooltip-value">${d.traffic.toLocaleString()}</span></div>`;
+    html += `<div class="tooltip-row"><span class="tooltip-label">Routes seen:</span><span class="tooltip-value">${d.traffic.toLocaleString('en-US')}</span></div>`;
   }
   if (d.rank) {
     html += `<div class="tooltip-row"><span class="tooltip-label">Rank:</span><span class="tooltip-value">#${d.rank}</span></div>`;
@@ -220,7 +220,7 @@ export function buildEdgeTooltipHtml(srcNode, tgtNode, count, edgeType) {
   const tn = tgtNode?.name || '?';
 
   let html = `<div class="tooltip-title">${sf}${sn} &rarr; ${tf}${tn}</div>`;
-  html += `<div class="tooltip-row"><span class="tooltip-label">Routes:</span><span class="tooltip-value">${count.toLocaleString()}</span></div>`;
+  html += `<div class="tooltip-row"><span class="tooltip-label">Routes:</span><span class="tooltip-value">${count.toLocaleString('en-US')}</span></div>`;
   if (edgeType) {
     html += `<div class="tooltip-row"><span class="tooltip-label">Kind:</span><span class="tooltip-value">${edgeType === 'domestic' ? 'Local' : 'International'}</span></div>`;
   }
