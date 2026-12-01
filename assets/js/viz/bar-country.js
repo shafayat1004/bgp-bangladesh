@@ -6,7 +6,7 @@
  */
 
 import { renderBarList } from './bar-list.js';
-import { countryName, countryToFlag, NOT_COUNTRIES } from '../ui/names.js';
+import { countryName, countryToFlag, friendlyName, NOT_COUNTRIES } from '../ui/names.js';
 import { CATEGORY_COLORS } from '../ui/colors.js';
 import { sourceAsn, networksByAsn } from '../data/network-data.js';
 
@@ -103,7 +103,7 @@ function render() {
           `<div class="tooltip-row"><span class="tooltip-label">Share:</span><span class="tooltip-value">${pct(c.routes)}</span></div>` +
           `<div class="tooltip-row"><span class="tooltip-label">Networks:</span><span class="tooltip-value">${c.networkCount}</span></div>` +
           `<div class="tooltip-row"><span class="tooltip-label">Largest:</span></div>` +
-          c.topNetworks.map(n => `<div class="tooltip-detail">&nbsp;&nbsp;AS${n.asn} ${n.name || ''}</div>`).join(''),
+          c.topNetworks.map(n => `<div class="tooltip-detail">&nbsp;&nbsp;AS${n.asn} ${friendlyName(n)}</div>`).join(''),
       };
     }),
   });
