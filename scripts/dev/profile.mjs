@@ -4,7 +4,10 @@
  * and dragging the history slider, clicking a node, and zooming, panning and
  * hovering over the graph.
  *
- * Usage: npm run profile [-- --viewport phone --json --check]
+ * Usage: npm run profile [-- --viewport phone --cpu 6 --json --check]
+ *   --cpu N  slow the page's CPU N times once it has loaded (Chrome's DevTools
+ *            throttling): about 4 for a mid-range phone, 6 for a low-end one.
+ *            The budgets below are for an unthrottled run.
  *   --json   also write .dev-output/profile.json
  *   --check  exit 1 when a budget below is exceeded (use before committing
  *            changes to the graph, the slider or chart CSS)
@@ -25,6 +28,10 @@ const BUDGETS = {
   'graph zoom: frame ms (90th percentile)': 33,
   'graph pan: frame ms (90th percentile)': 33,
   'graph hover: frame ms (90th percentile)': 33,
+  // Zoomed in, ~3,000 long solid lines cost ~30-40 ms a frame on a fast Mac
+  // even without dashes; dashes at a fixed screen size made it 340-420 ms.
+  'graph zoomed in: zoom frame ms (90th percentile)': 50,
+  'graph zoomed in: pan frame ms (90th percentile)': 50,
 };
 
 const args = parseArgs(process.argv.slice(2), { viewport: 'desktop' });
@@ -82,10 +89,20 @@ async function stepSlider(page, buttonId) {
 
 const server = await startServer();
 const browser = await launchBrowser();
-const results = { viewport: args.viewport, bakedLayout: dataHasBakedLayout() };
+const cpuRate = Number(args.cpu) || 1;
+const results = { viewport: args.viewport, cpuRate, bakedLayout: dataHasBakedLayout() };
+
+async function open(tab) {
+  const site = await openSite(browser, server.url, { viewport: args.viewport, tab });
+  if (cpuRate > 1) {
+    const cdp = await site.page.context().newCDPSession(site.page);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpuRate });
+  }
+  return site;
+}
 try {
   // 1. Open the Network Graph from another tab.
-  let site = await openSite(browser, server.url, { viewport: args.viewport, tab: 'hierarchical' });
+  let site = await open('hierarchical');
   let { page } = site;
   await installProbe(page);
   await resetProbe(page);
@@ -145,7 +162,7 @@ try {
   await site.close();
 
   // 6. Layered View slider step.
-  site = await openSite(browser, server.url, { viewport: args.viewport, tab: 'hierarchical' });
+  site = await open('hierarchical');
   page = site.page;
   await installProbe(page);
   await resetProbe(page);
@@ -154,7 +171,7 @@ try {
 
   // 7. Wheel zoom, drag pan and hover over the Network Graph. Every frame
   // repaints all lines, so this is where costly strokes show up.
-  site = await openSite(browser, server.url, { viewport: args.viewport, tab: 'force-graph' });
+  site = await open('force-graph');
   page = site.page;
   await page.waitForTimeout(1000);
   const graph = await page.locator('#force-svg').boundingBox();
@@ -171,6 +188,29 @@ try {
   });
   results.graphHover = await frameTimes(page, async () => {
     for (let i = 0; i < 60; i++) await page.mouse.move(graph.x + 50 + i * (graph.width - 100) / 60, cy + Math.sin(i / 5) * graph.height / 4);
+  });
+  await site.close();
+
+  // 8. The same, zoomed in on the local companies, where the dashed local
+  // links are. Dashes kept at a fixed size on screen multiplied with the zoom
+  // and made these frames ~10x slower than at the fitted view.
+  site = await open('force-graph');
+  page = site.page;
+  await page.waitForTimeout(1000);
+  const panel = await page.locator('#force-svg').boundingBox();
+  const lx = args.viewport === 'phone' ? panel.x + panel.width / 2 : panel.x + panel.width * 0.2;
+  const ly = args.viewport === 'phone' ? panel.y + panel.height * 0.3 : panel.y + panel.height / 2;
+  await page.mouse.move(lx, ly);
+  for (let i = 0; i < 14; i++) { await page.mouse.wheel(0, -120); await page.waitForTimeout(30); }
+  await page.waitForTimeout(500);
+  results.zoomedInZoom = await frameTimes(page, async () => {
+    for (let i = 0; i < 20; i++) { await page.mouse.wheel(0, i < 10 ? -40 : 40); await page.waitForTimeout(16); }
+  });
+  await page.waitForTimeout(300);
+  results.zoomedInPan = await frameTimes(page, async () => {
+    await page.mouse.down();
+    for (let i = 0; i < 40; i++) await page.mouse.move(lx + i * 4, ly + i * 2);
+    await page.mouse.up();
   });
   await site.close();
 } finally {
@@ -194,8 +234,10 @@ const rows = [
   ['graph zoom: frame ms (90th percentile)', r.graphZoom.p90Ms],
   ['graph pan: frame ms (90th percentile)', r.graphPan.p90Ms],
   ['graph hover: frame ms (90th percentile)', r.graphHover.p90Ms],
+  ['graph zoomed in: zoom frame ms (90th percentile)', r.zoomedInZoom.p90Ms],
+  ['graph zoomed in: pan frame ms (90th percentile)', r.zoomedInPan.p90Ms],
 ];
-console.log(`Profile (${r.viewport}, baked layout in data: ${r.bakedLayout ? 'yes' : 'no - run npm run layout'})\n`);
+console.log(`Profile (${r.viewport}${r.cpuRate > 1 ? `, CPU ${r.cpuRate}x slower` : ''}, baked layout in data: ${r.bakedLayout ? 'yes' : 'no - run npm run layout'})\n`);
 let failed = 0;
 for (const [name, value] of rows) {
   const budget = BUDGETS[name];
