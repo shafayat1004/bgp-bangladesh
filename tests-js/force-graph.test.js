@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { carryOverPositions } from '../assets/js/viz/force-graph.js';
+import { carryOverPositions, filterNote } from '../assets/js/viz/force-graph.js';
 
 test('carryOverPositions: matched ASNs keep their previous position', () => {
   const prev = [{ asn: '1', x: 10, y: 20, vx: 3, vy: 4 }, { asn: '2', x: 30, y: 40 }];
@@ -30,4 +30,10 @@ test('carryOverPositions: ignores previous nodes without a valid position', () =
 test('carryOverPositions: tolerates empty input', () => {
   assert.equal(carryOverPositions(undefined, []), 0);
   assert.equal(carryOverPositions([], undefined), 0);
+});
+
+test('filterNote: says which networks the Min/Max Routes filter leaves on the graph', () => {
+  assert.equal(filterNote(100, Infinity), 'Showing networks with 100+ routes seen. Change it with Min Routes in the menu.');
+  assert.equal(filterNote(1000, 50000, true), 'Networks with 1,000 to 50,000 routes seen. Min Routes is in the menu.');
+  assert.equal(filterNote(0, Infinity), 'Showing every network.');
 });

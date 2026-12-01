@@ -34,6 +34,18 @@ test('every view renders without console errors (desktop and phone)', async () =
   }
 });
 
+test('Network Graph opens without a confirm prompt and says which networks it shows', async () => {
+  // The baked layout made the "needs a fast device" confirm() unnecessary (#63).
+  const site = await openSite(browser, server.url, { tab: 'hierarchical' });
+  const { page } = site;
+  await page.evaluate(() => { window.confirm = () => { window.__asked = true; return false; }; });
+  await switchTab(page, 'force-graph');
+  assert.equal(await page.evaluate(() => window.__asked ?? false), false, 'confirm() was called');
+  assert.ok(await page.locator('#force-svg circle').count() > 100, 'graph not drawn');
+  assert.match(await page.textContent('.graph-filter-note'), /100\+ routes seen/);
+  await site.close();
+});
+
 test('Route Flow draws its connections, none skipped', async () => {
   // Positions were keyed by the visible column label, so renaming a label (#28)
   // silently dropped every connection (#59).
