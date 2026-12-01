@@ -29,18 +29,34 @@ let zoom = null;
 let initialTransform = null;
 let portrait = false;
 let dragLinks = null;
-let dashScale = null;
+let dashScale = null;           // zoom the dashes are sized for; null while hidden
+let fitScale = null;            // zoom of the fitted view, where dashes stop shrinking
 
-// Local links are dashed, with the dash kept the same length on screen as in
-// the legend. Dashes in layout units would split each line into hundreds of
-// sub-pixel dashes at the zoomed-out default view, which Chrome redraws on
-// every pan, zoom and hover. The dash is set once on the links' group (local
-// links inherit it) and only when a zoom ends, so a gesture never restyles links.
+// Local links are dashed, and Chrome redraws every dash of every line (off
+// screen too) on each frame, so the number of dashes sets the cost:
+// - Dashes in layout units split each line into hundreds of sub-pixel dashes
+//   at the zoomed-out default view, so the dash is sized for the screen, as
+//   long as in the legend.
+// - Zoomed in past the fitted view, a fixed screen size would multiply the
+//   dashes (2.7x zoom: pan frames 270 ms on a 4x slowed CPU), so from there
+//   on the dashes grow with the zoom instead: never more than the fitted view
+//   draws.
+// - During a gesture (wheel, drag, pinch, buttons) the links are drawn solid,
+//   which keeps zoom and pan as smooth as without dashes, and the dashes come
+//   back when it ends.
+// The dash is set on the links' group (local links inherit it), so this
+// restyles one element, not thousands.
 const DOMESTIC_DASH = [4, 2];
 function scaleDashes(k) {
   if (!linkGroup || k === dashScale) return;
   dashScale = k;
-  linkGroup.attr('stroke-dasharray', DOMESTIC_DASH.map(v => +(v / k).toFixed(2)).join(','));
+  const kd = fitScale ? Math.min(k, fitScale) : k;
+  linkGroup.attr('stroke-dasharray', DOMESTIC_DASH.map(v => +(v / kd).toFixed(2)).join(','));
+}
+function hideDashes() {
+  if (!linkGroup || dashScale === null) return;
+  dashScale = null;
+  linkGroup.attr('stroke-dasharray', 'none');
 }
 
 // Space the edge legend takes at the bottom of the panel, kept clear when fitting.
@@ -113,6 +129,7 @@ export function loadData(data, options = {}) {
   g = svg.append('g');
 
   zoom = d3.zoom().scaleExtent([0.1, 5])
+    .on('start', hideDashes)
     .on('zoom', (event) => g.attr('transform', event.transform))
     .on('end', (event) => scaleDashes(event.transform.k));
   svg.call(zoom);
@@ -132,6 +149,7 @@ export function loadData(data, options = {}) {
   initialTransform = baked
     ? fitTransform(simulation.nodes(), width, height - legendHeight)
     : d3.zoomIdentity.scale(0.6).translate(width * 0.33, height * 0.33);
+  fitScale = initialTransform.k;
   svg.call(zoom.transform, initialTransform);
 }
 
