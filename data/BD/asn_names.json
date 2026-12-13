@@ -11276,9 +11276,25 @@
       "dominant_country": "US",
       "breakdown": [
         {
+          "country": "US",
+          "city": "",
+          "percentage": 1.82,
+          "prefixes": [
+            "90.96.112.0/23"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 1.82,
+          "prefixes": [
+            "143.20.254.0/23"
+          ]
+        },
+        {
           "country": "BD",
           "city": "",
-          "percentage": 2.2,
+          "percentage": 1.82,
           "prefixes": [
             "157.20.150.0/23"
           ]
@@ -11286,7 +11302,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 2.2,
+          "percentage": 1.82,
           "prefixes": [
             "162.141.190.0/23"
           ]
@@ -11294,7 +11310,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.1,
+          "percentage": 0.91,
           "prefixes": [
             "16.5.230.0/24"
           ]
@@ -11302,687 +11318,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "31.56.71.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "31.56.115.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "31.56.144.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "31.56.157.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "31.56.210.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "31.57.59.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "31.57.116.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "31.57.212.0/24"
-          ]
-        },
-        {
-          "country": "IN",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "31.59.96.0/24"
-          ]
-        },
-        {
-          "country": "GB",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "37.1.226.0/24"
-          ]
-        },
-        {
-          "country": "JP",
-          "city": "Tokyo",
-          "percentage": 1.1,
-          "prefixes": [
-            "46.202.217.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "46.203.74.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "46.203.80.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "46.203.91.0/24"
-          ]
-        },
-        {
-          "country": "ID",
-          "city": "Jakarta",
-          "percentage": 1.1,
-          "prefixes": [
-            "46.203.98.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "46.203.121.0/24"
-          ]
-        },
-        {
-          "country": "ID",
-          "city": "Jakarta",
-          "percentage": 1.1,
-          "prefixes": [
-            "46.203.136.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "46.203.137.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "46.203.161.0/24"
-          ]
-        },
-        {
-          "country": "ID",
-          "city": "Jakarta",
-          "percentage": 1.1,
-          "prefixes": [
-            "46.203.199.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "46.203.241.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "51.146.108.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "51.241.9.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "62.105.193.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "77.67.27.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "78.105.187.0/24"
-          ]
-        },
-        {
-          "country": "US",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "79.110.179.0/24"
-          ]
-        },
-        {
-          "country": "RS",
-          "city": "Belgrade",
-          "percentage": 1.1,
-          "prefixes": [
-            "79.175.88.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "79.176.181.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "79.180.134.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "79.182.133.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "79.183.177.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "82.21.143.0/24"
-          ]
-        },
-        {
-          "country": "HK",
-          "city": "Hong Kong",
-          "percentage": 1.1,
-          "prefixes": [
-            "82.27.69.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "82.47.239.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "87.82.62.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "87.83.62.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "87.83.161.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "87.86.211.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "95.135.106.0/24"
-          ]
-        },
-        {
-          "country": "US",
-          "city": "San Jose",
-          "percentage": 1.1,
-          "prefixes": [
-            "108.186.39.0/24"
-          ]
-        },
-        {
-          "country": "US",
-          "city": "San Jose",
-          "percentage": 1.1,
-          "prefixes": [
-            "108.186.68.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "109.64.182.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "109.65.139.0/24"
-          ]
-        },
-        {
-          "country": "US",
-          "city": "Ashburn",
-          "percentage": 1.1,
-          "prefixes": [
-            "109.66.255.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "109.110.179.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "143.14.87.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "147.90.65.0/24"
-          ]
-        },
-        {
-          "country": "HK",
-          "city": "Hong Kong",
-          "percentage": 1.1,
-          "prefixes": [
-            "151.240.138.0/24"
-          ]
-        },
-        {
-          "country": "HK",
-          "city": "Hong Kong",
-          "percentage": 1.1,
-          "prefixes": [
-            "151.240.141.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "151.241.92.0/24"
-          ]
-        },
-        {
-          "country": "US",
-          "city": "Grapevine",
-          "percentage": 1.1,
-          "prefixes": [
-            "151.241.250.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "151.242.7.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "151.242.29.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "151.242.53.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "151.243.194.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "151.245.109.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "151.245.219.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "151.246.27.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "151.246.158.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "151.246.194.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "151.246.199.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "151.246.231.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "151.247.108.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "160.202.113.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "162.141.125.0/24"
-          ]
-        },
-        {
-          "country": "NL",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "162.141.179.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "162.141.189.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "177.201.216.0/24"
-          ]
-        },
-        {
-          "country": "AE",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "177.201.218.0/24"
-          ]
-        },
-        {
-          "country": "US",
-          "city": "Atlanta",
-          "percentage": 1.1,
-          "prefixes": [
-            "178.94.129.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "181.215.176.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "181.215.182.0/24"
-          ]
-        },
-        {
-          "country": "US",
-          "city": "Los Angeles",
-          "percentage": 1.1,
-          "prefixes": [
-            "185.176.91.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "187.55.50.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "188.220.101.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "188.221.102.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "189.12.146.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "189.30.105.0/24"
-          ]
-        },
-        {
-          "country": "AE",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "189.30.122.0/24"
-          ]
-        },
-        {
-          "country": "AE",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "189.31.31.0/24"
-          ]
-        },
-        {
-          "country": "US",
-          "city": "Los Angeles",
-          "percentage": 1.1,
-          "prefixes": [
-            "193.176.119.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "200.149.182.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "212.212.30.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.1,
-          "prefixes": [
-            "217.25.15.0/24"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
-          "percentage": 1.09,
+          "percentage": 0.91,
           "prefixes": [
             "31.56.10.0/32",
             "31.56.10.2/31",
@@ -11990,15 +11326,815 @@
           ]
         },
         {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "31.56.71.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "31.56.115.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "31.56.144.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "31.56.157.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "31.56.210.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "31.57.59.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "31.57.116.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "31.57.212.0/24"
+          ]
+        },
+        {
+          "country": "IN",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "31.59.96.0/24"
+          ]
+        },
+        {
+          "country": "GB",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "37.1.226.0/24"
+          ]
+        },
+        {
           "country": "US",
-          "city": "Detroit",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "40.27.195.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "40.27.209.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "40.27.252.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "40.27.254.0/24"
+          ]
+        },
+        {
+          "country": "JP",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "46.202.217.0/24"
+          ]
+        },
+        {
+          "country": "JP",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "46.203.43.0/24"
+          ]
+        },
+        {
+          "country": "JP",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "46.203.58.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "46.203.74.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "46.203.80.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "46.203.91.0/24"
+          ]
+        },
+        {
+          "country": "ID",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "46.203.98.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "46.203.121.0/24"
+          ]
+        },
+        {
+          "country": "ID",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "46.203.136.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "46.203.137.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "46.203.161.0/24"
+          ]
+        },
+        {
+          "country": "UA",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "46.203.175.0/24"
+          ]
+        },
+        {
+          "country": "ID",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "46.203.199.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "46.203.241.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "51.146.108.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "51.241.9.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "62.105.193.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "77.67.27.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "78.105.187.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "79.110.179.0/24"
+          ]
+        },
+        {
+          "country": "RS",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "79.175.88.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "79.176.181.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "79.180.134.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "79.182.133.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "79.183.177.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "82.21.143.0/24"
+          ]
+        },
+        {
+          "country": "HK",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "82.27.69.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "82.47.239.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "87.82.62.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "87.83.62.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "87.83.161.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "87.86.211.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "90.96.109.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "90.96.124.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "95.135.106.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "108.186.39.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "108.186.68.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "109.64.182.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "109.65.139.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "109.66.255.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "109.110.179.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "140.99.44.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "140.99.47.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "140.99.48.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "143.14.87.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "143.20.252.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "147.90.65.0/24"
+          ]
+        },
+        {
+          "country": "HK",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "151.240.138.0/24"
+          ]
+        },
+        {
+          "country": "HK",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "151.240.141.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "151.241.92.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "151.241.250.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "151.242.7.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "151.242.29.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "151.242.53.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "151.243.194.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "151.245.109.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "151.245.219.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "151.246.27.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "151.246.158.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "151.246.194.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "151.246.199.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "151.246.231.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "151.247.108.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "160.202.113.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "162.141.125.0/24"
+          ]
+        },
+        {
+          "country": "NL",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "162.141.179.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "162.141.189.0/24"
+          ]
+        },
+        {
+          "country": "ZA",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "165.49.225.0/24"
+          ]
+        },
+        {
+          "country": "ZA",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "165.49.236.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "177.201.216.0/24"
+          ]
+        },
+        {
+          "country": "AE",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "177.201.218.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "178.94.129.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "181.215.176.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "181.215.182.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "185.176.91.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "187.55.50.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "188.220.101.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "188.221.102.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "189.12.146.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "189.30.105.0/24"
+          ]
+        },
+        {
+          "country": "AE",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "189.30.122.0/24"
+          ]
+        },
+        {
+          "country": "AE",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "189.31.31.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "193.176.119.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "200.149.182.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "212.212.30.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 0.91,
+          "prefixes": [
+            "217.25.15.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
           "percentage": 0.0,
           "prefixes": [
             "31.56.10.1/32"
           ]
         }
       ],
-      "bd_percentage": 75.89
+      "bd_percentage": 62.79
     }
   },
   "18230": {
@@ -19536,7 +19672,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "16.5.48.0/24"
           ]
@@ -19544,7 +19680,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "16.5.54.0/24"
           ]
@@ -19552,15 +19688,23 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "16.5.204.0/24"
           ]
         },
         {
+          "country": "US",
+          "city": "",
+          "percentage": 1.05,
+          "prefixes": [
+            "23.88.248.0/24"
+          ]
+        },
+        {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "23.228.95.0/24"
           ]
@@ -19568,15 +19712,15 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "31.56.190.0/24"
           ]
         },
         {
           "country": "NL",
-          "city": "Eygelshoven",
-          "percentage": 1.27,
+          "city": "",
+          "percentage": 1.05,
           "prefixes": [
             "31.57.112.0/24"
           ]
@@ -19584,15 +19728,15 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "31.220.29.0/24"
           ]
         },
         {
           "country": "US",
-          "city": "Kansas City",
-          "percentage": 1.27,
+          "city": "",
+          "percentage": 1.05,
           "prefixes": [
             "45.134.224.0/24"
           ]
@@ -19600,7 +19744,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "46.202.119.0/24"
           ]
@@ -19608,23 +19752,47 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "51.146.104.0/24"
           ]
         },
         {
+          "country": "GB",
+          "city": "",
+          "percentage": 1.05,
+          "prefixes": [
+            "51.194.90.0/24"
+          ]
+        },
+        {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "51.241.116.0/24"
           ]
         },
         {
+          "country": "GB",
+          "city": "",
+          "percentage": 1.05,
+          "prefixes": [
+            "51.241.246.0/24"
+          ]
+        },
+        {
           "country": "US",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
+          "prefixes": [
+            "64.105.13.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 1.05,
           "prefixes": [
             "64.205.113.0/24"
           ]
@@ -19632,7 +19800,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "64.226.204.0/24"
           ]
@@ -19640,7 +19808,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "64.226.207.0/24"
           ]
@@ -19648,7 +19816,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "64.239.68.0/24"
           ]
@@ -19656,7 +19824,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "65.86.221.0/24"
           ]
@@ -19664,7 +19832,15 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
+          "prefixes": [
+            "66.92.36.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 1.05,
           "prefixes": [
             "66.132.201.0/24"
           ]
@@ -19672,15 +19848,15 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "66.155.67.0/24"
           ]
         },
         {
           "country": "US",
-          "city": "Miami",
-          "percentage": 1.27,
+          "city": "",
+          "percentage": 1.05,
           "prefixes": [
             "66.234.10.0/24"
           ]
@@ -19688,15 +19864,23 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "69.90.156.0/24"
           ]
         },
         {
+          "country": "US",
+          "city": "",
+          "percentage": 1.05,
+          "prefixes": [
+            "72.244.71.0/24"
+          ]
+        },
+        {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "77.67.28.0/24"
           ]
@@ -19704,7 +19888,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "77.216.4.0/24"
           ]
@@ -19712,7 +19896,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "79.176.174.0/24"
           ]
@@ -19720,7 +19904,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "79.176.219.0/24"
           ]
@@ -19728,7 +19912,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "79.180.128.0/24"
           ]
@@ -19736,7 +19920,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "79.182.132.0/24"
           ]
@@ -19744,7 +19928,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "79.182.254.0/24"
           ]
@@ -19752,39 +19936,39 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "79.183.80.0/24"
           ]
         },
         {
           "country": "AU",
-          "city": "Sydney",
-          "percentage": 1.27,
+          "city": "",
+          "percentage": 1.05,
           "prefixes": [
             "82.22.25.0/24"
           ]
         },
         {
           "country": "HK",
-          "city": "Hong Kong",
-          "percentage": 1.27,
+          "city": "",
+          "percentage": 1.05,
           "prefixes": [
             "82.23.191.0/24"
           ]
         },
         {
           "country": "HK",
-          "city": "Hong Kong",
-          "percentage": 1.27,
+          "city": "",
+          "percentage": 1.05,
           "prefixes": [
             "82.26.205.0/24"
           ]
         },
         {
           "country": "HK",
-          "city": "Hong Kong",
-          "percentage": 1.27,
+          "city": "",
+          "percentage": 1.05,
           "prefixes": [
             "82.29.51.0/24"
           ]
@@ -19792,15 +19976,23 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "82.47.58.0/24"
           ]
         },
         {
+          "country": "GB",
+          "city": "",
+          "percentage": 1.05,
+          "prefixes": [
+            "82.109.197.0/24"
+          ]
+        },
+        {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "82.119.204.0/24"
           ]
@@ -19808,7 +20000,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "82.139.232.0/24"
           ]
@@ -19816,15 +20008,47 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
+          "prefixes": [
+            "82.139.240.0/24"
+          ]
+        },
+        {
+          "country": "BD",
+          "city": "",
+          "percentage": 1.05,
           "prefixes": [
             "84.75.147.0/24"
           ]
         },
         {
+          "country": "CA",
+          "city": "",
+          "percentage": 1.05,
+          "prefixes": [
+            "84.245.21.0/24"
+          ]
+        },
+        {
           "country": "US",
-          "city": "Los Angeles",
-          "percentage": 1.27,
+          "city": "",
+          "percentage": 1.05,
+          "prefixes": [
+            "89.35.95.0/24"
+          ]
+        },
+        {
+          "country": "GB",
+          "city": "",
+          "percentage": 1.05,
+          "prefixes": [
+            "94.118.206.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 1.05,
           "prefixes": [
             "104.166.89.0/24"
           ]
@@ -19832,7 +20056,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "109.64.29.0/24"
           ]
@@ -19840,7 +20064,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "109.65.198.0/24"
           ]
@@ -19848,7 +20072,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "109.66.149.0/24"
           ]
@@ -19856,15 +20080,23 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "140.150.149.0/24"
           ]
         },
         {
+          "country": "US",
+          "city": "",
+          "percentage": 1.05,
+          "prefixes": [
+            "143.20.181.0/24"
+          ]
+        },
+        {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "148.135.162.0/24"
           ]
@@ -19872,7 +20104,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "150.241.136.0/24"
           ]
@@ -19880,15 +20112,23 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "152.237.234.0/24"
           ]
         },
         {
+          "country": "ZA",
+          "city": "",
+          "percentage": 1.05,
+          "prefixes": [
+            "154.16.70.0/24"
+          ]
+        },
+        {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "162.141.14.0/24"
           ]
@@ -19896,7 +20136,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "164.37.234.0/24"
           ]
@@ -19904,15 +20144,15 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "167.148.212.0/24"
           ]
         },
         {
           "country": "US",
-          "city": "Princeton",
-          "percentage": 1.27,
+          "city": "",
+          "percentage": 1.05,
           "prefixes": [
             "168.199.153.0/24"
           ]
@@ -19920,15 +20160,23 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "168.222.11.0/24"
           ]
         },
         {
+          "country": "AE",
+          "city": "",
+          "percentage": 1.05,
+          "prefixes": [
+            "177.177.69.0/24"
+          ]
+        },
+        {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "178.83.142.0/24"
           ]
@@ -19936,7 +20184,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "179.69.105.0/24"
           ]
@@ -19944,7 +20192,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "179.253.47.0/24"
           ]
@@ -19952,15 +20200,15 @@
         {
           "country": "PL",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "185.101.255.0/24"
           ]
         },
         {
           "country": "US",
-          "city": "Los Angeles",
-          "percentage": 1.27,
+          "city": "",
+          "percentage": 1.05,
           "prefixes": [
             "185.192.99.0/24"
           ]
@@ -19968,7 +20216,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "186.241.183.0/24"
           ]
@@ -19976,7 +20224,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "187.15.198.0/24"
           ]
@@ -19984,7 +20232,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "187.15.219.0/24"
           ]
@@ -19992,7 +20240,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "187.55.4.0/24"
           ]
@@ -20000,7 +20248,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "187.55.11.0/24"
           ]
@@ -20008,7 +20256,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "187.55.41.0/24"
           ]
@@ -20016,7 +20264,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "188.220.67.0/24"
           ]
@@ -20024,7 +20272,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "188.221.63.0/24"
           ]
@@ -20032,7 +20280,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "188.221.213.0/24"
           ]
@@ -20040,31 +20288,31 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "189.31.18.0/24"
           ]
         },
         {
           "country": "DE",
-          "city": "Frankfurt am Main",
-          "percentage": 1.27,
+          "city": "",
+          "percentage": 1.05,
           "prefixes": [
             "189.31.216.0/24"
           ]
         },
         {
           "country": "DE",
-          "city": "Frankfurt am Main",
-          "percentage": 1.27,
+          "city": "",
+          "percentage": 1.05,
           "prefixes": [
             "189.73.28.0/24"
           ]
         },
         {
           "country": "DE",
-          "city": "Frankfurt am Main",
-          "percentage": 1.27,
+          "city": "",
+          "percentage": 1.05,
           "prefixes": [
             "189.75.190.0/24"
           ]
@@ -20072,7 +20320,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "191.219.27.0/24"
           ]
@@ -20080,7 +20328,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "192.48.155.0/24"
           ]
@@ -20088,7 +20336,7 @@
         {
           "country": "DE",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "194.48.204.0/24"
           ]
@@ -20096,7 +20344,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "200.138.30.0/24"
           ]
@@ -20104,7 +20352,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "200.138.43.0/24"
           ]
@@ -20112,7 +20360,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "200.165.24.0/24"
           ]
@@ -20120,7 +20368,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "200.180.172.0/24"
           ]
@@ -20128,7 +20376,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "200.180.191.0/24"
           ]
@@ -20136,15 +20384,31 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "201.24.239.0/24"
           ]
         },
         {
+          "country": "GB",
+          "city": "",
+          "percentage": 1.05,
+          "prefixes": [
+            "206.245.213.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 1.05,
+          "prefixes": [
+            "208.110.153.0/24"
+          ]
+        },
+        {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "216.115.185.0/24"
           ]
@@ -20152,7 +20416,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.27,
+          "percentage": 1.05,
           "prefixes": [
             "217.216.219.0/24"
           ]
@@ -20160,7 +20424,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 1.26,
+          "percentage": 1.04,
           "prefixes": [
             "169.40.132.0/25",
             "169.40.132.128/26",
@@ -20169,14 +20433,14 @@
         },
         {
           "country": "US",
-          "city": "Lexington",
+          "city": "",
           "percentage": 0.0,
           "prefixes": [
             "169.40.132.254/32"
           ]
         }
       ],
-      "bd_percentage": 66.03
+      "bd_percentage": 55.64
     }
   },
   "401322": {
@@ -20745,7 +21009,15 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 1.33,
+          "percentage": 1.27,
+          "prefixes": [
+            "177.122.140.0/23"
+          ]
+        },
+        {
+          "country": "VG",
+          "city": "",
+          "percentage": 1.27,
           "prefixes": [
             "177.122.192.0/23"
           ]
@@ -20753,7 +21025,7 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 1.33,
+          "percentage": 1.27,
           "prefixes": [
             "177.166.72.0/23"
           ]
@@ -20761,7 +21033,7 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 1.33,
+          "percentage": 1.27,
           "prefixes": [
             "177.166.122.0/23"
           ]
@@ -20769,7 +21041,7 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 1.33,
+          "percentage": 1.27,
           "prefixes": [
             "177.166.140.0/23"
           ]
@@ -20777,7 +21049,7 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 1.33,
+          "percentage": 1.27,
           "prefixes": [
             "177.166.144.0/23"
           ]
@@ -20785,7 +21057,7 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 1.33,
+          "percentage": 1.27,
           "prefixes": [
             "177.166.202.0/23"
           ]
@@ -20793,7 +21065,7 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 1.33,
+          "percentage": 1.27,
           "prefixes": [
             "177.166.208.0/23"
           ]
@@ -20801,7 +21073,7 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 1.33,
+          "percentage": 1.27,
           "prefixes": [
             "177.166.212.0/23"
           ]
@@ -20809,7 +21081,7 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 1.33,
+          "percentage": 1.27,
           "prefixes": [
             "177.166.222.0/23"
           ]
@@ -20817,15 +21089,23 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 1.33,
+          "percentage": 1.27,
           "prefixes": [
             "177.166.244.0/23"
           ]
         },
         {
+          "country": "US",
+          "city": "",
+          "percentage": 1.27,
+          "prefixes": [
+            "187.98.22.0/23"
+          ]
+        },
+        {
           "country": "BR",
           "city": "",
-          "percentage": 1.33,
+          "percentage": 1.27,
           "prefixes": [
             "187.98.108.0/23"
           ]
@@ -20833,7 +21113,7 @@
         {
           "country": "BR",
           "city": "",
-          "percentage": 1.33,
+          "percentage": 1.27,
           "prefixes": [
             "187.98.112.0/23"
           ]
@@ -20841,7 +21121,7 @@
         {
           "country": "BR",
           "city": "",
-          "percentage": 1.33,
+          "percentage": 1.27,
           "prefixes": [
             "187.98.178.0/23"
           ]
@@ -20849,7 +21129,7 @@
         {
           "country": "BR",
           "city": "",
-          "percentage": 1.33,
+          "percentage": 1.27,
           "prefixes": [
             "187.98.190.0/23"
           ]
@@ -20857,7 +21137,7 @@
         {
           "country": "BR",
           "city": "",
-          "percentage": 1.33,
+          "percentage": 1.27,
           "prefixes": [
             "187.98.246.0/23"
           ]
@@ -20865,7 +21145,7 @@
         {
           "country": "BR",
           "city": "",
-          "percentage": 1.33,
+          "percentage": 1.27,
           "prefixes": [
             "191.133.196.0/23"
           ]
@@ -20873,7 +21153,7 @@
         {
           "country": "BR",
           "city": "",
-          "percentage": 1.33,
+          "percentage": 1.27,
           "prefixes": [
             "191.133.200.0/23"
           ]
@@ -20881,7 +21161,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "31.6.26.0/24"
           ]
@@ -20889,7 +21169,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "31.56.224.0/24"
           ]
@@ -20897,7 +21177,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "31.57.8.0/24"
           ]
@@ -20905,7 +21185,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "31.57.12.0/24"
           ]
@@ -20913,7 +21193,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "31.57.52.0/24"
           ]
@@ -20921,7 +21201,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "31.57.67.0/24"
           ]
@@ -20929,7 +21209,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "40.27.129.0/24"
           ]
@@ -20937,7 +21217,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "43.245.237.0/24"
           ]
@@ -20945,7 +21225,7 @@
         {
           "country": "FR",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "45.12.185.0/24"
           ]
@@ -20953,7 +21233,7 @@
         {
           "country": "SE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "45.145.154.0/24"
           ]
@@ -20961,7 +21241,7 @@
         {
           "country": "DE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "46.236.253.0/24"
           ]
@@ -20969,7 +21249,7 @@
         {
           "country": "PL",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "62.144.55.0/24"
           ]
@@ -20977,7 +21257,7 @@
         {
           "country": "DE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "62.204.45.0/24"
           ]
@@ -20985,7 +21265,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "64.69.99.0/24"
           ]
@@ -20993,7 +21273,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "64.69.107.0/24"
           ]
@@ -21001,7 +21281,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "64.69.109.0/24"
           ]
@@ -21009,7 +21289,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "64.83.71.0/24"
           ]
@@ -21017,7 +21297,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "64.83.73.0/24"
           ]
@@ -21025,7 +21305,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "64.83.75.0/24"
           ]
@@ -21033,7 +21313,7 @@
         {
           "country": "JP",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "64.204.93.0/24"
           ]
@@ -21041,7 +21321,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "66.92.1.0/24"
           ]
@@ -21049,7 +21329,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "66.132.154.0/24"
           ]
@@ -21057,7 +21337,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "66.155.66.0/24"
           ]
@@ -21065,7 +21345,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "66.253.109.0/24"
           ]
@@ -21073,7 +21353,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "72.14.138.0/24"
           ]
@@ -21081,7 +21361,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "74.2.101.0/24"
           ]
@@ -21089,7 +21369,7 @@
         {
           "country": "GB",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "82.41.234.0/24"
           ]
@@ -21097,7 +21377,7 @@
         {
           "country": "GB",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "82.108.129.0/24"
           ]
@@ -21105,7 +21385,7 @@
         {
           "country": "GB",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "87.83.219.0/24"
           ]
@@ -21113,7 +21393,7 @@
         {
           "country": "GB",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "87.84.57.0/24"
           ]
@@ -21121,7 +21401,7 @@
         {
           "country": "GB",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "87.84.239.0/24"
           ]
@@ -21129,7 +21409,7 @@
         {
           "country": "NL",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "89.30.205.0/24"
           ]
@@ -21137,7 +21417,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "90.96.91.0/24"
           ]
@@ -21145,7 +21425,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "90.96.108.0/24"
           ]
@@ -21153,7 +21433,7 @@
         {
           "country": "ID",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "92.112.127.0/24"
           ]
@@ -21161,7 +21441,7 @@
         {
           "country": "AT",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "92.113.73.0/24"
           ]
@@ -21169,7 +21449,7 @@
         {
           "country": "IT",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "94.158.184.0/24"
           ]
@@ -21177,15 +21457,23 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "134.49.205.0/24"
           ]
         },
         {
+          "country": "BE",
+          "city": "",
+          "percentage": 0.64,
+          "prefixes": [
+            "139.165.92.0/24"
+          ]
+        },
+        {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "140.99.114.0/24"
           ]
@@ -21193,7 +21481,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "151.241.98.0/24"
           ]
@@ -21201,7 +21489,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "151.241.101.0/24"
           ]
@@ -21209,7 +21497,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "151.241.212.0/24"
           ]
@@ -21217,7 +21505,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "151.241.214.0/24"
           ]
@@ -21225,7 +21513,7 @@
         {
           "country": "TW",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "151.243.107.0/24"
           ]
@@ -21233,7 +21521,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "151.244.95.0/24"
           ]
@@ -21241,7 +21529,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "151.245.15.0/24"
           ]
@@ -21249,7 +21537,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "151.245.127.0/24"
           ]
@@ -21257,7 +21545,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "151.246.171.0/24"
           ]
@@ -21265,7 +21553,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "151.246.192.0/24"
           ]
@@ -21273,7 +21561,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "151.246.220.0/24"
           ]
@@ -21281,7 +21569,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "151.247.24.0/24"
           ]
@@ -21289,7 +21577,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "151.247.27.0/24"
           ]
@@ -21297,7 +21585,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "151.247.66.0/24"
           ]
@@ -21305,7 +21593,7 @@
         {
           "country": "IN",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "151.247.75.0/24"
           ]
@@ -21313,7 +21601,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "152.234.147.0/24"
           ]
@@ -21321,7 +21609,7 @@
         {
           "country": "ZA",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "154.16.41.0/24"
           ]
@@ -21329,7 +21617,7 @@
         {
           "country": "ZA",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "165.49.231.0/24"
           ]
@@ -21337,7 +21625,7 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "177.28.68.0/24"
           ]
@@ -21345,7 +21633,7 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "177.28.80.0/24"
           ]
@@ -21353,7 +21641,7 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "177.122.25.0/24"
           ]
@@ -21361,7 +21649,7 @@
         {
           "country": "RU",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "177.122.26.0/24"
           ]
@@ -21369,7 +21657,7 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "177.122.27.0/24"
           ]
@@ -21377,7 +21665,7 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "177.122.29.0/24"
           ]
@@ -21385,7 +21673,7 @@
         {
           "country": "RU",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "177.122.76.0/24"
           ]
@@ -21393,15 +21681,23 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "177.122.162.0/24"
           ]
         },
         {
+          "country": "VG",
+          "city": "",
+          "percentage": 0.64,
+          "prefixes": [
+            "177.122.194.0/24"
+          ]
+        },
+        {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "177.166.55.0/24"
           ]
@@ -21409,7 +21705,7 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "177.166.191.0/24"
           ]
@@ -21417,7 +21713,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "177.166.201.0/24"
           ]
@@ -21425,7 +21721,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "177.201.213.0/24"
           ]
@@ -21433,7 +21729,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "179.69.101.0/24"
           ]
@@ -21441,7 +21737,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "179.69.126.0/24"
           ]
@@ -21449,7 +21745,7 @@
         {
           "country": "BR",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "179.77.246.0/24"
           ]
@@ -21457,7 +21753,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "179.253.34.0/24"
           ]
@@ -21465,7 +21761,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "179.254.200.0/24"
           ]
@@ -21473,7 +21769,7 @@
         {
           "country": "BR",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "179.254.202.0/24"
           ]
@@ -21481,7 +21777,7 @@
         {
           "country": "DE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "185.212.118.0/24"
           ]
@@ -21489,7 +21785,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "187.14.140.0/24"
           ]
@@ -21497,7 +21793,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "187.15.197.0/24"
           ]
@@ -21505,23 +21801,15 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "187.15.220.0/24"
           ]
         },
         {
-          "country": "US",
-          "city": "",
-          "percentage": 0.67,
-          "prefixes": [
-            "187.98.23.0/24"
-          ]
-        },
-        {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "189.12.162.0/24"
           ]
@@ -21529,7 +21817,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "189.12.172.0/24"
           ]
@@ -21537,7 +21825,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "189.30.99.0/24"
           ]
@@ -21545,7 +21833,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "189.31.1.0/24"
           ]
@@ -21553,7 +21841,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "189.31.3.0/24"
           ]
@@ -21561,7 +21849,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "189.73.41.0/24"
           ]
@@ -21569,7 +21857,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "191.0.92.0/24"
           ]
@@ -21577,7 +21865,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "191.45.41.0/24"
           ]
@@ -21585,7 +21873,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "191.45.43.0/24"
           ]
@@ -21593,7 +21881,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "191.101.120.0/24"
           ]
@@ -21601,7 +21889,7 @@
         {
           "country": "BR",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "191.133.78.0/24"
           ]
@@ -21609,7 +21897,7 @@
         {
           "country": "BR",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "191.133.101.0/24"
           ]
@@ -21617,7 +21905,7 @@
         {
           "country": "BR",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "191.133.146.0/24"
           ]
@@ -21625,7 +21913,7 @@
         {
           "country": "BR",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "191.133.169.0/24"
           ]
@@ -21633,7 +21921,7 @@
         {
           "country": "BR",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "191.133.179.0/24"
           ]
@@ -21641,7 +21929,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "192.6.5.0/24"
           ]
@@ -21649,7 +21937,7 @@
         {
           "country": "DE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "194.39.142.0/24"
           ]
@@ -21657,7 +21945,7 @@
         {
           "country": "CA",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "195.64.99.0/24"
           ]
@@ -21665,15 +21953,23 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "200.138.34.0/24"
           ]
         },
         {
+          "country": "US",
+          "city": "",
+          "percentage": 0.64,
+          "prefixes": [
+            "200.138.36.0/24"
+          ]
+        },
+        {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "200.141.48.0/24"
           ]
@@ -21681,7 +21977,15 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
+          "prefixes": [
+            "200.141.55.0/24"
+          ]
+        },
+        {
+          "country": "AE",
+          "city": "",
+          "percentage": 0.64,
           "prefixes": [
             "200.149.188.0/24"
           ]
@@ -21689,7 +21993,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "200.180.178.0/24"
           ]
@@ -21697,7 +22001,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "201.24.232.0/24"
           ]
@@ -21705,7 +22009,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "205.196.131.0/24"
           ]
@@ -21713,7 +22017,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "208.110.159.0/24"
           ]
@@ -21721,7 +22025,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "209.92.177.0/24"
           ]
@@ -21729,7 +22033,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "209.92.179.0/24"
           ]
@@ -21737,7 +22041,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "209.92.183.0/24"
           ]
@@ -21745,7 +22049,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "209.92.187.0/24"
           ]
@@ -21753,7 +22057,7 @@
         {
           "country": "GB",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "212.134.43.0/24"
           ]
@@ -21761,7 +22065,7 @@
         {
           "country": "GB",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "212.134.133.0/24"
           ]
@@ -21769,7 +22073,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "216.41.148.0/24"
           ]
@@ -21777,7 +22081,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "216.75.80.0/24"
           ]
@@ -21785,7 +22089,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "216.183.238.0/24"
           ]
@@ -21793,7 +22097,7 @@
         {
           "country": "DE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "217.216.240.0/24"
           ]
@@ -21801,7 +22105,7 @@
         {
           "country": "DE",
           "city": "",
-          "percentage": 0.67,
+          "percentage": 0.64,
           "prefixes": [
             "217.216.248.0/24"
           ]
