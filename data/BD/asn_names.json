@@ -18690,7 +18690,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 9.09,
+          "percentage": 8.33,
           "prefixes": [
             "187.15.206.0/23"
           ]
@@ -18698,7 +18698,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 9.09,
+          "percentage": 8.33,
           "prefixes": [
             "187.15.214.0/23"
           ]
@@ -18706,7 +18706,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
           "prefixes": [
             "40.183.184.0/24"
           ]
@@ -18714,7 +18714,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
           "prefixes": [
             "40.183.192.0/24"
           ]
@@ -18722,7 +18722,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
           "prefixes": [
             "40.183.204.0/24"
           ]
@@ -18730,7 +18730,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
           "prefixes": [
             "40.183.212.0/24"
           ]
@@ -18738,7 +18738,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
           "prefixes": [
             "68.166.199.0/24"
           ]
@@ -18746,7 +18746,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
           "prefixes": [
             "74.2.217.0/24"
           ]
@@ -18754,7 +18754,7 @@
         {
           "country": "GB",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
           "prefixes": [
             "82.25.156.0/24"
           ]
@@ -18762,15 +18762,23 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
           "prefixes": [
             "140.99.172.0/24"
           ]
         },
         {
+          "country": "AE",
+          "city": "",
+          "percentage": 4.17,
+          "prefixes": [
+            "152.234.138.0/24"
+          ]
+        },
+        {
           "country": "US",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
           "prefixes": [
             "162.141.168.0/24"
           ]
@@ -18778,7 +18786,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
           "prefixes": [
             "167.148.64.0/24"
           ]
@@ -18786,7 +18794,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
           "prefixes": [
             "167.148.236.0/24"
           ]
@@ -18794,7 +18802,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
           "prefixes": [
             "179.253.56.0/24"
           ]
@@ -18802,7 +18810,15 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
+          "prefixes": [
+            "187.14.148.0/24"
+          ]
+        },
+        {
+          "country": "AE",
+          "city": "",
+          "percentage": 4.17,
           "prefixes": [
             "187.55.8.0/24"
           ]
@@ -18810,7 +18826,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
           "prefixes": [
             "187.55.38.0/24"
           ]
@@ -18818,7 +18834,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
           "prefixes": [
             "187.55.46.0/24"
           ]
@@ -18826,7 +18842,7 @@
         {
           "country": "CA",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
           "prefixes": [
             "199.235.104.0/24"
           ]
@@ -18834,7 +18850,7 @@
         {
           "country": "CA",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
           "prefixes": [
             "199.235.184.0/24"
           ]
@@ -18842,7 +18858,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 4.55,
+          "percentage": 4.17,
           "prefixes": [
             "216.151.168.0/24"
           ]
