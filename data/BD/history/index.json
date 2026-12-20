@@ -137,6 +137,14 @@
         "valid_observations": 3478617,
         "total_edges": 3226
       }
+    },
+    {
+      "ts": "2026-12-20T20:36:40Z",
+      "file": "20261220T203640Z.json",
+      "stats": {
+        "valid_observations": 3479690,
+        "total_edges": 3227
+      }
     }
   ]
 }
