@@ -1,7 +1,7 @@
 {
   "country": "BD",
   "country_name": "Bangladesh",
-  "last_updated": "2026-12-20T20:36:40Z",
+  "last_updated": "2026-12-21T00:09:31Z",
   "schema_version": 3,
   "model": "license-aware",
   "raw_format": "jsonl",
@@ -16,8 +16,8 @@
     "total_edges": 3227,
     "total_intl_edges": 1227,
     "total_domestic_edges": 2000,
-    "total_traffic": 3463106,
-    "valid_observations": 3479690
+    "total_traffic": 3463107,
+    "valid_observations": 3479691
   },
   "source": "RIPEstat BGP State API",
   "source_url": "https://stat.ripe.net/data/bgp-state/data.json",
@@ -30,7 +30,7 @@
       "retry_requests_failed": 0,
       "prefixes": 16180,
       "prefixes_missing": 0,
-      "seconds": 807.1
+      "seconds": 1010.3
     },
     "announced_prefixes": {
       "asns": 2043,
@@ -41,7 +41,7 @@
       "used_cache": false,
       "timed_out": false,
       "budget_seconds": 720,
-      "seconds": 380.5
+      "seconds": 266.4
     }
   }
 }
