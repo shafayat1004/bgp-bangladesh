@@ -22926,5 +22926,20 @@
     "announced": true,
     "country": "SE",
     "country_source": "rir"
+  },
+  "214329": {
+    "asn": "214329",
+    "name": "BGP-Network BGP Network LLC",
+    "holder": "BGP-Network BGP Network LLC",
+    "announced": true,
+    "country": "SA",
+    "country_source": "rir"
+  },
+  "155214": {
+    "asn": "155214",
+    "name": "QCC-AS-AP - Quad Core Communication",
+    "holder": "QCC-AS-AP - Quad Core Communication",
+    "announced": true,
+    "country": "BD"
   }
 }
