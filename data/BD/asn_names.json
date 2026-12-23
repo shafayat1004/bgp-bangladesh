@@ -1758,9 +1758,9 @@
     "holder": "DREAMENGINEERING-AS-AP Dream Engineering",
     "announced": true,
     "country": "BD",
-    "geo_country": "US",
+    "geo_country": "BD",
     "geo_country_data": {
-      "dominant_country": "US",
+      "dominant_country": "BD",
       "breakdown": [
         {
           "country": "BD",
@@ -1779,7 +1779,7 @@
           ]
         },
         {
-          "country": "AE",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -1787,7 +1787,7 @@
           ]
         },
         {
-          "country": "AE",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -1843,7 +1843,7 @@
           ]
         },
         {
-          "country": "GB",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -1891,7 +1891,7 @@
           ]
         },
         {
-          "country": "US",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -1907,7 +1907,7 @@
           ]
         },
         {
-          "country": "SE",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -1915,7 +1915,7 @@
           ]
         },
         {
-          "country": "GB",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -1931,7 +1931,7 @@
           ]
         },
         {
-          "country": "IL",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -1955,7 +1955,7 @@
           ]
         },
         {
-          "country": "IL",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2027,7 +2027,7 @@
           ]
         },
         {
-          "country": "GB",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2051,7 +2051,7 @@
           ]
         },
         {
-          "country": "ES",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2067,7 +2067,7 @@
           ]
         },
         {
-          "country": "GB",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2131,7 +2131,7 @@
           ]
         },
         {
-          "country": "UA",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2139,7 +2139,7 @@
           ]
         },
         {
-          "country": "UA",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2171,7 +2171,7 @@
           ]
         },
         {
-          "country": "IL",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2187,7 +2187,7 @@
           ]
         },
         {
-          "country": "FR",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2219,7 +2219,7 @@
           ]
         },
         {
-          "country": "US",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2259,7 +2259,7 @@
           ]
         },
         {
-          "country": "US",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2331,7 +2331,7 @@
           ]
         },
         {
-          "country": "UA",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2427,7 +2427,7 @@
           ]
         },
         {
-          "country": "AE",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2451,7 +2451,7 @@
           ]
         },
         {
-          "country": "AE",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2459,7 +2459,7 @@
           ]
         },
         {
-          "country": "BD",
+          "country": "BR",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2467,7 +2467,7 @@
           ]
         },
         {
-          "country": "AE",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2555,7 +2555,7 @@
           ]
         },
         {
-          "country": "AE",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2587,7 +2587,7 @@
           ]
         },
         {
-          "country": "GB",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2603,7 +2603,7 @@
           ]
         },
         {
-          "country": "GB",
+          "country": "BD",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -2635,7 +2635,7 @@
           ]
         }
       ],
-      "bd_percentage": 62.79
+      "bd_percentage": 83.72
     }
   },
   "199524": {
@@ -7051,7 +7051,7 @@
         },
         {
           "country": "BD",
-          "city": "Rajshahi",
+          "city": "",
           "percentage": 50.0,
           "prefixes": [
             "103.187.68.0/24"
@@ -10887,10 +10887,26 @@
     "holder": "LINK4COMMUNICATION-AS-AP LINK4 COMMUNICATION",
     "announced": true,
     "country": "BD",
-    "geo_country": "BD",
+    "geo_country": "US",
     "geo_country_data": {
-      "dominant_country": "BD",
+      "dominant_country": "US",
       "breakdown": [
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 94.12,
+          "prefixes": [
+            "2a14:7580:9c00::/38"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 5.88,
+          "prefixes": [
+            "2602:f2dc:40::/42"
+          ]
+        },
         {
           "country": "BD",
           "city": "",
@@ -18232,7 +18248,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 7.41,
+          "percentage": 7.14,
           "prefixes": [
             "187.15.206.0/23"
           ]
@@ -18240,7 +18256,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 7.41,
+          "percentage": 7.14,
           "prefixes": [
             "187.15.214.0/23"
           ]
@@ -18248,7 +18264,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "40.183.184.0/24"
           ]
@@ -18256,7 +18272,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "40.183.192.0/24"
           ]
@@ -18264,7 +18280,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "40.183.204.0/24"
           ]
@@ -18272,7 +18288,15 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
+          "prefixes": [
+            "40.183.208.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 3.57,
           "prefixes": [
             "40.183.212.0/24"
           ]
@@ -18280,7 +18304,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "68.166.199.0/24"
           ]
@@ -18288,7 +18312,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "74.2.217.0/24"
           ]
@@ -18296,7 +18320,7 @@
         {
           "country": "GB",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "82.25.156.0/24"
           ]
@@ -18304,7 +18328,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "140.99.172.0/24"
           ]
@@ -18312,7 +18336,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "152.234.138.0/24"
           ]
@@ -18320,7 +18344,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "162.141.168.0/24"
           ]
@@ -18328,7 +18352,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "167.148.64.0/24"
           ]
@@ -18336,7 +18360,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "167.148.236.0/24"
           ]
@@ -18344,7 +18368,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "179.253.56.0/24"
           ]
@@ -18352,7 +18376,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "187.14.137.0/24"
           ]
@@ -18360,7 +18384,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "187.14.145.0/24"
           ]
@@ -18368,7 +18392,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "187.14.148.0/24"
           ]
@@ -18376,7 +18400,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "187.55.8.0/24"
           ]
@@ -18384,7 +18408,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "187.55.38.0/24"
           ]
@@ -18392,7 +18416,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "187.55.46.0/24"
           ]
@@ -18400,7 +18424,7 @@
         {
           "country": "CA",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "199.235.104.0/24"
           ]
@@ -18408,7 +18432,7 @@
         {
           "country": "CA",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "199.235.184.0/24"
           ]
@@ -18416,7 +18440,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "200.180.182.0/24"
           ]
@@ -18424,7 +18448,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.7,
+          "percentage": 3.57,
           "prefixes": [
             "216.151.168.0/24"
           ]
@@ -20248,9 +20272,9 @@
     "holder": "FASTZONEIT-AS-AP - FAST ZONE IT",
     "announced": true,
     "country": "BD",
-    "geo_country": "VG",
+    "geo_country": "AE",
     "geo_country_data": {
-      "dominant_country": "VG",
+      "dominant_country": "AE",
       "breakdown": [
         {
           "country": "VG",
@@ -20621,7 +20645,7 @@
           ]
         },
         {
-          "country": "UA",
+          "country": "US",
           "city": "",
           "percentage": 0.93,
           "prefixes": [
@@ -20629,7 +20653,7 @@
           ]
         },
         {
-          "country": "IL",
+          "country": "US",
           "city": "",
           "percentage": 0.93,
           "prefixes": [
@@ -20765,7 +20789,7 @@
           ]
         },
         {
-          "country": "US",
+          "country": "AE",
           "city": "",
           "percentage": 0.93,
           "prefixes": [
@@ -20773,7 +20797,7 @@
           ]
         },
         {
-          "country": "AE",
+          "country": "US",
           "city": "",
           "percentage": 0.93,
           "prefixes": [
@@ -20861,7 +20885,7 @@
           ]
         },
         {
-          "country": "IN",
+          "country": "KR",
           "city": "",
           "percentage": 0.93,
           "prefixes": [
@@ -20877,7 +20901,7 @@
           ]
         },
         {
-          "country": "US",
+          "country": "AE",
           "city": "",
           "percentage": 0.93,
           "prefixes": [
@@ -20893,7 +20917,7 @@
           ]
         },
         {
-          "country": "US",
+          "country": "AE",
           "city": "",
           "percentage": 0.93,
           "prefixes": [
@@ -20901,7 +20925,7 @@
           ]
         },
         {
-          "country": "US",
+          "country": "AE",
           "city": "",
           "percentage": 0.93,
           "prefixes": [
@@ -22120,5 +22144,12 @@
       ],
       "bd_percentage": 100.0
     }
+  },
+  "155097": {
+    "asn": "155097",
+    "name": "DUKENETWORK-AS-AP - DUKE NETWORK",
+    "holder": "DUKENETWORK-AS-AP - DUKE NETWORK",
+    "announced": true,
+    "country": "BD"
   }
 }

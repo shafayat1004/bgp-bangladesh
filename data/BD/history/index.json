@@ -3,14 +3,6 @@
   "retention_days": 7,
   "snapshots": [
     {
-      "ts": "2026-12-16T09:44:59Z",
-      "file": "20261216T094459Z.json",
-      "stats": {
-        "valid_observations": 3470699,
-        "total_edges": 3186
-      }
-    },
-    {
       "ts": "2026-12-16T21:47:59Z",
       "file": "20261216T214759Z.json",
       "stats": {
@@ -176,6 +168,14 @@
       "stats": {
         "valid_observations": 3465315,
         "total_edges": 3231
+      }
+    },
+    {
+      "ts": "2026-12-23T12:10:49Z",
+      "file": "20261223T121049Z.json",
+      "stats": {
+        "valid_observations": 3465164,
+        "total_edges": 3234
       }
     }
   ]
