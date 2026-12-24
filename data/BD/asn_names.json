@@ -3595,7 +3595,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 11.11,
+          "percentage": 10.53,
           "prefixes": [
             "103.191.240.0/23"
           ]
@@ -3603,15 +3603,24 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 11.11,
+          "percentage": 10.53,
           "prefixes": [
             "103.213.38.0/23"
           ]
         },
         {
           "country": "BD",
+          "city": "Dhaka",
+          "percentage": 10.53,
+          "prefixes": [
+            "163.227.238.0/24",
+            "163.227.239.0/24"
+          ]
+        },
+        {
+          "country": "BD",
           "city": "Khulna",
-          "percentage": 11.11,
+          "percentage": 10.53,
           "prefixes": [
             "165.99.218.0/23"
           ]
@@ -3619,7 +3628,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 5.56,
+          "percentage": 5.26,
           "prefixes": [
             "49.143.249.0/24"
           ]
@@ -3627,7 +3636,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 5.56,
+          "percentage": 5.26,
           "prefixes": [
             "49.213.52.0/24"
           ]
@@ -3635,7 +3644,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 5.56,
+          "percentage": 5.26,
           "prefixes": [
             "103.193.72.0/24"
           ]
@@ -3643,7 +3652,7 @@
         {
           "country": "BD",
           "city": "Khulna",
-          "percentage": 5.56,
+          "percentage": 5.26,
           "prefixes": [
             "144.79.249.0/24"
           ]
@@ -3651,7 +3660,7 @@
         {
           "country": "BD",
           "city": "Dhaka",
-          "percentage": 5.56,
+          "percentage": 5.26,
           "prefixes": [
             "160.187.130.0/24"
           ]
@@ -3659,7 +3668,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 5.56,
+          "percentage": 5.26,
           "prefixes": [
             "163.61.45.0/24"
           ]
@@ -3667,7 +3676,7 @@
         {
           "country": "SG",
           "city": "Singapore",
-          "percentage": 5.56,
+          "percentage": 5.26,
           "prefixes": [
             "163.128.140.0/24"
           ]
@@ -3675,23 +3684,15 @@
         {
           "country": "BD",
           "city": "Khulna",
-          "percentage": 5.56,
+          "percentage": 5.26,
           "prefixes": [
             "163.227.129.0/24"
           ]
         },
         {
-          "country": "BD",
-          "city": "Dhaka",
-          "percentage": 5.56,
-          "prefixes": [
-            "163.227.238.0/24"
-          ]
-        },
-        {
           "country": "DE",
           "city": "",
-          "percentage": 5.56,
+          "percentage": 5.26,
           "prefixes": [
             "169.40.116.0/24"
           ]
@@ -3699,7 +3700,7 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 5.56,
+          "percentage": 5.26,
           "prefixes": [
             "203.26.151.0/24"
           ]
@@ -3707,13 +3708,13 @@
         {
           "country": "DE",
           "city": "",
-          "percentage": 5.56,
+          "percentage": 5.26,
           "prefixes": [
             "217.217.91.0/24"
           ]
         }
       ],
-      "bd_percentage": 183.37
+      "bd_percentage": 184.2
     }
   },
   "132169": {
