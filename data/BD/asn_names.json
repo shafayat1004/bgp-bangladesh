@@ -10847,12 +10847,12 @@
     "holder": "LINK4COMMUNICATION-AS-AP LINK4 COMMUNICATION",
     "announced": true,
     "country": "BD",
-    "geo_country": "US",
+    "geo_country": "BD",
     "geo_country_data": {
-      "dominant_country": "US",
+      "dominant_country": "BD",
       "breakdown": [
         {
-          "country": "US",
+          "country": "BD",
           "city": "",
           "percentage": 94.12,
           "prefixes": [
@@ -10860,7 +10860,7 @@
           ]
         },
         {
-          "country": "US",
+          "country": "BD",
           "city": "",
           "percentage": 5.88,
           "prefixes": [
@@ -11332,7 +11332,7 @@
           ]
         }
       ],
-      "bd_percentage": 83.76
+      "bd_percentage": 183.76
     }
   },
   "18230": {
@@ -20158,9 +20158,9 @@
     "holder": "FASTZONEIT-AS-AP - FAST ZONE IT",
     "announced": true,
     "country": "BD",
-    "geo_country": "VG",
+    "geo_country": "AE",
     "geo_country_data": {
-      "dominant_country": "VG",
+      "dominant_country": "AE",
       "breakdown": [
         {
           "country": "VG",
@@ -20555,7 +20555,7 @@
           ]
         },
         {
-          "country": "US",
+          "country": "UA",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -20563,7 +20563,7 @@
           ]
         },
         {
-          "country": "US",
+          "country": "IL",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -20643,7 +20643,7 @@
           ]
         },
         {
-          "country": "US",
+          "country": "UA",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
@@ -20683,7 +20683,7 @@
           ]
         },
         {
-          "country": "US",
+          "country": "AE",
           "city": "",
           "percentage": 0.91,
           "prefixes": [
