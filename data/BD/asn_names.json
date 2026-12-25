@@ -20215,7 +20215,7 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 3.74,
+          "percentage": 3.7,
           "prefixes": [
             "177.122.140.0/22"
           ]
@@ -20223,7 +20223,7 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 3.74,
+          "percentage": 3.7,
           "prefixes": [
             "177.122.192.0/22"
           ]
@@ -20231,7 +20231,15 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 3.74,
+          "percentage": 3.7,
+          "prefixes": [
+            "177.122.224.0/22"
+          ]
+        },
+        {
+          "country": "VG",
+          "city": "",
+          "percentage": 3.7,
           "prefixes": [
             "177.122.244.0/22"
           ]
@@ -20239,7 +20247,7 @@
         {
           "country": "BR",
           "city": "",
-          "percentage": 3.74,
+          "percentage": 3.7,
           "prefixes": [
             "187.98.240.0/22"
           ]
@@ -20247,7 +20255,7 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 1.87,
+          "percentage": 1.85,
           "prefixes": [
             "177.122.26.0/23"
           ]
@@ -20255,23 +20263,15 @@
         {
           "country": "VG",
           "city": "",
-          "percentage": 1.87,
+          "percentage": 1.85,
           "prefixes": [
             "177.122.76.0/23"
           ]
         },
         {
-          "country": "VG",
-          "city": "",
-          "percentage": 1.87,
-          "prefixes": [
-            "177.122.224.0/23"
-          ]
-        },
-        {
           "country": "BR",
           "city": "",
-          "percentage": 1.87,
+          "percentage": 1.85,
           "prefixes": [
             "187.98.210.0/23"
           ]
@@ -20279,7 +20279,7 @@
         {
           "country": "BR",
           "city": "",
-          "percentage": 1.87,
+          "percentage": 1.85,
           "prefixes": [
             "191.133.12.0/23"
           ]
@@ -20287,7 +20287,7 @@
         {
           "country": "BR",
           "city": "",
-          "percentage": 1.87,
+          "percentage": 1.85,
           "prefixes": [
             "191.133.196.0/23"
           ]
@@ -20295,7 +20295,7 @@
         {
           "country": "BR",
           "city": "",
-          "percentage": 1.87,
+          "percentage": 1.85,
           "prefixes": [
             "191.133.200.0/23"
           ]
@@ -20650,14 +20650,6 @@
           "percentage": 0.93,
           "prefixes": [
             "177.122.25.0/24"
-          ]
-        },
-        {
-          "country": "VG",
-          "city": "",
-          "percentage": 0.93,
-          "prefixes": [
-            "177.122.226.0/24"
           ]
         },
         {
