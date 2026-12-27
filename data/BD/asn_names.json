@@ -3675,14 +3675,6 @@
         {
           "country": "BD",
           "city": "",
-          "percentage": 100.0,
-          "prefixes": [
-            "2001:df6:ddc0::/48"
-          ]
-        },
-        {
-          "country": "BD",
-          "city": "",
           "percentage": 10.53,
           "prefixes": [
             "103.191.240.0/23"
@@ -3802,7 +3794,7 @@
           ]
         }
       ],
-      "bd_percentage": 184.2
+      "bd_percentage": 84.2
     }
   },
   "132169": {
