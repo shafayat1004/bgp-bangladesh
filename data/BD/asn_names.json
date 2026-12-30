@@ -21753,5 +21753,12 @@
     "announced": true,
     "country": "SG",
     "country_source": "rir"
+  },
+  "24307": {
+    "asn": "24307",
+    "name": "AFTABIT-AS - AFTAB IT AS Number for BDIX Peering",
+    "holder": "AFTABIT-AS - AFTAB IT AS Number for BDIX Peering",
+    "announced": false,
+    "country": "BD"
   }
 }
