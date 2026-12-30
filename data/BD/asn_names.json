@@ -17921,14 +17921,14 @@
     "holder": "MUI-AS-AP MS UMARA INTERNATIONAL",
     "announced": true,
     "country": "BD",
-    "geo_country": "AE",
+    "geo_country": "US",
     "geo_country_data": {
-      "dominant_country": "AE",
+      "dominant_country": "US",
       "breakdown": [
         {
           "country": "AE",
           "city": "",
-          "percentage": 7.14,
+          "percentage": 8.0,
           "prefixes": [
             "187.15.206.0/23"
           ]
@@ -17936,7 +17936,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 7.14,
+          "percentage": 8.0,
           "prefixes": [
             "187.15.214.0/23"
           ]
@@ -17944,7 +17944,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "40.183.184.0/24"
           ]
@@ -17952,7 +17952,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "40.183.192.0/24"
           ]
@@ -17960,7 +17960,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "40.183.204.0/24"
           ]
@@ -17968,7 +17968,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "40.183.208.0/24"
           ]
@@ -17976,7 +17976,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "40.183.212.0/24"
           ]
@@ -17984,7 +17984,7 @@
         {
           "country": "US",
           "city": "Tampa",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "40.183.236.0/24"
           ]
@@ -17992,7 +17992,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "68.166.199.0/24"
           ]
@@ -18000,7 +18000,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "74.2.217.0/24"
           ]
@@ -18008,7 +18008,7 @@
         {
           "country": "GB",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "82.25.156.0/24"
           ]
@@ -18016,23 +18016,15 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "140.99.172.0/24"
           ]
         },
         {
-          "country": "AE",
-          "city": "",
-          "percentage": 3.57,
-          "prefixes": [
-            "152.234.138.0/24"
-          ]
-        },
-        {
           "country": "US",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "162.141.168.0/24"
           ]
@@ -18040,7 +18032,7 @@
         {
           "country": "US",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "167.148.64.0/24"
           ]
@@ -18048,7 +18040,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "179.253.56.0/24"
           ]
@@ -18056,7 +18048,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "187.14.137.0/24"
           ]
@@ -18064,7 +18056,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "187.14.145.0/24"
           ]
@@ -18072,15 +18064,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 3.57,
-          "prefixes": [
-            "187.14.148.0/24"
-          ]
-        },
-        {
-          "country": "AE",
-          "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "187.55.8.0/24"
           ]
@@ -18088,7 +18072,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "187.55.38.0/24"
           ]
@@ -18096,7 +18080,7 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "187.55.46.0/24"
           ]
@@ -18104,7 +18088,7 @@
         {
           "country": "CA",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "199.235.228.0/24"
           ]
@@ -18112,7 +18096,7 @@
         {
           "country": "CA",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "199.235.236.0/24"
           ]
@@ -18120,17 +18104,9 @@
         {
           "country": "AE",
           "city": "",
-          "percentage": 3.57,
+          "percentage": 4.0,
           "prefixes": [
             "200.180.182.0/24"
-          ]
-        },
-        {
-          "country": "US",
-          "city": "",
-          "percentage": 3.57,
-          "prefixes": [
-            "216.151.168.0/24"
           ]
         }
       ],
@@ -21668,6 +21644,114 @@
     "holder": "RTTW-AS JINZE YANG",
     "announced": true,
     "country": "CN",
+    "country_source": "rir"
+  },
+  "155222": {
+    "asn": "155222",
+    "name": "VPSWIRE-AS-AP - VPSWire",
+    "holder": "VPSWIRE-AS-AP - VPSWire",
+    "announced": true,
+    "country": "BD",
+    "geo_country": "US",
+    "geo_country_data": {
+      "dominant_country": "US",
+      "breakdown": [
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 25.0,
+          "prefixes": [
+            "64.83.76.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "San Jose",
+          "percentage": 25.0,
+          "prefixes": [
+            "108.186.226.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 25.0,
+          "prefixes": [
+            "180.131.147.0/24"
+          ]
+        },
+        {
+          "country": "CA",
+          "city": "Toronto",
+          "percentage": 25.0,
+          "prefixes": [
+            "206.206.121.0/24"
+          ]
+        }
+      ],
+      "bd_percentage": 0
+    }
+  },
+  "155131": {
+    "asn": "155131",
+    "name": "SUHOSTING-AS-AP - SUHosting",
+    "holder": "SUHOSTING-AS-AP - SUHosting",
+    "announced": true,
+    "country": "BD",
+    "geo_country": "US",
+    "geo_country_data": {
+      "dominant_country": "US",
+      "breakdown": [
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 20.0,
+          "prefixes": [
+            "107.149.200.0/24"
+          ]
+        },
+        {
+          "country": "PR",
+          "city": "",
+          "percentage": 20.0,
+          "prefixes": [
+            "134.202.238.0/24"
+          ]
+        },
+        {
+          "country": "PR",
+          "city": "",
+          "percentage": 20.0,
+          "prefixes": [
+            "134.202.245.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 20.0,
+          "prefixes": [
+            "191.44.24.0/24"
+          ]
+        },
+        {
+          "country": "US",
+          "city": "",
+          "percentage": 20.0,
+          "prefixes": [
+            "209.137.176.0/24"
+          ]
+        }
+      ],
+      "bd_percentage": 0
+    }
+  },
+  "139341": {
+    "asn": "139341",
+    "name": "ACE-AS-AP - ACE",
+    "holder": "ACE-AS-AP - ACE",
+    "announced": true,
+    "country": "SG",
     "country_source": "rir"
   }
 }
